@@ -26,11 +26,14 @@ class Response private constructor(
         if (last().level != STRONGEST_LEVEL) add(Step(STRONGEST_LEVEL, db(STRONGEST_LEVEL)))
     }
 
-    /** Reads between the measured points. Below the weakest one it keeps following the same slope. */
+    /**
+     * Reads between the measured points. Below the weakest one it keeps following the same slope. With one point
+     * there is no slope, so then it trusts the motor to follow its setting.
+     */
     fun db(level: Int): Double {
         val upper = points.indexOfFirst { it.level >= level }.coerceAtLeast(1)
         val a = points[upper - 1]
-        val b = points.getOrNull(upper) ?: return a.db
+        val b = points.getOrNull(upper) ?: return settingDb(level)
         val slope = (b.db - a.db) / (settingDb(b.level) - settingDb(a.level))
         return a.db + slope * (settingDb(level) - settingDb(a.level))
     }

@@ -5,6 +5,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.log10
+import kotlin.math.max
 import kotlin.random.Random
 
 class TestSessionTest {
@@ -96,6 +98,51 @@ class TestSessionTest {
         assertEquals(plan.step.db - 6.02, session.rounds.last().db!!, 0.01)
     }
 
+    /** One pulse on a noisier phone. [arrives] turns the calibrated vibration into what really arrives. */
+    private fun TestSession.playPulse(felt: Boolean = true, arrives: (Double) -> Double): RoundPlan {
+        while (true) {
+            val plan = next()
+            val vibration = if (plan.silent) 0.0 else arrives(response.vibration(plan.step.level)!!)
+            // Below the noise, the sensor sees only the noise.
+            record(plan, felt && !plan.silent, SignalCheck(SignalVerdict.OK, max(vibration, NOISE), NOISE, shift = 0.0, frequencyHz = 170.0))
+            if (!plan.silent) return plan
+        }
+    }
+
+    private fun tooWeakToSee(plan: RoundPlan) = response.vibration(plan.step.level)!! < 2 * NOISE
+
+    @Test
+    fun oneShakeFromOutsideDoesNotChangeTheRoundsAfterIt() {
+        val session = TestSession(response, Random(1))
+        session.playPulse { it }
+        session.playPulse { 3 * it }
+        val weak = session.playPulse { it }
+        assertTrue("${weak.step.db} dB", tooWeakToSee(weak))
+        assertEquals(weak.step.db, session.rounds.last().db!!, 0.01)
+    }
+
+    @Test
+    fun aShakeDuringAWeakPulseCountsForThatRoundOnly() {
+        val session = TestSession(response, Random(1))
+        var plan = session.playPulse { it }
+        while (!tooWeakToSee(plan)) plan = session.playPulse { it }
+        val shaken = session.playPulse { 4 * NOISE }
+        assertTrue("${shaken.step.db} dB", tooWeakToSee(shaken))
+        assertEquals(20 * log10(4 * NOISE / 5.0), session.rounds.last().db!!, 0.01)
+        val next = session.playPulse { it }
+        assertTrue("${next.step.db} dB", tooWeakToSee(next))
+        assertEquals(next.step.db, session.rounds.last().db!!, 0.01)
+    }
+
+    @Test
+    fun aFootThatPressesHarderAlsoWeakensThePulsesThatCannotBeSeen() {
+        val session = TestSession(response, Random(1))
+        repeat(2) { session.playPulse(felt = false) { it / 2 } }
+        var plan = session.playPulse { it / 2 }
+        while (!tooWeakToSee(plan)) plan = session.playPulse { it / 2 }
+        assertEquals(plan.step.db - 6.02, session.rounds.last().db!!, 0.01)
+    }
+
     @Test
     fun withoutASensorTheRequestedStrengthIsUsed() {
         val session = TestSession(Response.assumed(), Random(1))
@@ -104,5 +151,9 @@ class TestSessionTest {
             session.record(plan, true, null)
             if (!plan.silent) assertEquals(plan.step.db, session.rounds.last().db!!, 1e-9)
         }
+    }
+
+    private companion object {
+        const val NOISE = 0.03
     }
 }

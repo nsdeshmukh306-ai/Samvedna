@@ -11,11 +11,13 @@ import app.samvedna.core.TestSession
 import app.samvedna.core.checkRound
 import app.samvedna.core.restingZ
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.min
 import kotlin.random.Random
@@ -129,6 +131,12 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         phone.say(stage)
     }
 
+    /** Waits for the person's choice. Once it is made, the rest of the spoken guidance is skipped. */
+    private suspend fun ask(stage: Stage): Boolean = coroutineScope {
+        val guidance = launch { enter(stage) }
+        decisions.receive().also { guidance.cancel() }
+    }
+
     private suspend fun putInPlace() {
         waitUntilInPlace(Stage.PLACING)
         if (setup.site.isFoot) {
@@ -168,8 +176,7 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
                 val arrived = if (byVoice) phone.hearsVoice() else withTimeoutOrNull(6_000) { answers.receive() } != null
                 if (arrived) return
             }
-            enter(Stage.NO_ANSWER)
-            val tryAgain = decisions.receive()
+            val tryAgain = ask(Stage.NO_ANSWER)
             if (!tryAgain) byVoice = false
             putInPlace()
         }
@@ -182,8 +189,7 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
             val complete = pulses.size == Response.CALIBRATION_LEVELS.size
             val response = if (complete) Response.measured(pulses) else null
             if (response != null) return response
-            enter(Stage.CANNOT_MEASURE)
-            val tryAgain = decisions.receive()
+            val tryAgain = ask(Stage.CANNOT_MEASURE)
             putInPlace()
             if (!tryAgain) return Response.assumed()
         }

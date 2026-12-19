@@ -162,6 +162,18 @@ class TestRunnerTest {
     }
 
     @Test
+    fun aChoiceDoesNotWaitForTheSpokenGuidance() = runTest {
+        val phone = phone(strongest = 0.0)
+        val test = async { phone.run() }
+        phone.runner.stage.first { it == Stage.CANNOT_MEASURE }
+        delay(500) // The phone speaks for three seconds.
+        phone.runner.decide(tryAgain = false)
+        delay(100)
+        assertEquals(Stage.PLACING, phone.runner.stage.value)
+        assertNull(test.await().strongest)
+    }
+
+    @Test
     fun aVoiceThatIsNotHeardCanBeReplacedByAButton() = runTest {
         val phone = phone(site = Site.RIGHT_FOOT, byVoice = true, hearsVoice = false) { if (it >= 0.5) answerAfter(300) }
         launch {

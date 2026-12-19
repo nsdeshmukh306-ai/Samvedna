@@ -9,8 +9,8 @@ import kotlin.math.max
 
 class ResponseTest {
     /** The calibration pulses of a phone whose motor gives [motor] m/s² at each level. */
-    private fun pulses(motor: (Int) -> Double) = Response.CALIBRATION_LEVELS.map {
-        it to SignalCheck(SignalVerdict.OK, motor(it), noise = 0.008, shift = 0.0, frequencyHz = 170.0)
+    private fun pulses(noise: Double = 0.008, motor: (Int) -> Double) = Response.CALIBRATION_LEVELS.map {
+        it to SignalCheck(SignalVerdict.OK, motor(it), noise, shift = 0.0, frequencyHz = 170.0)
     }
 
     private fun assertWellSpaced(steps: List<Step>) {
@@ -50,6 +50,13 @@ class ResponseTest {
     fun aMotorThatStallsIsUsedOnlyWhereItRuns() {
         val response = Response.measured(pulses { if (it >= 60) 6.0 * it / 255 else 0.0 })!!
         assertTrue("starts at level ${response.steps.first().level}", response.steps.first().level >= 60)
+    }
+
+    @Test
+    fun whenOnlyTheStrongestPulseIsMeasuredTheOthersFollowTheMotorLevel() {
+        val response = Response.measured(pulses(noise = 0.03) { if (it == 255) 0.36 else 0.0 })!!
+        assertEquals(-9.96, response.db(81), 0.01)
+        assertWellSpaced(response.steps)
     }
 
     @Test

@@ -15,7 +15,12 @@ class TestSession(private val response: Response, random: Random) {
     private val schedule = SilentSchedule(random)
     private val counted = mutableListOf<Round>()
     private var spoiled: RoundPlan? = null
-    private var offsetDb = 0.0
+
+    /** How much stronger than calibrated the last three visible pulses arrived, in decibels. */
+    private val differences = ArrayDeque(listOf(0.0, 0.0, 0.0))
+
+    /** The middle one, so that a single shake from outside changes nothing. */
+    private val offsetDb: Double get() = differences.sorted()[1]
 
     val rounds: List<Round> get() = counted
     var repeats = 0
@@ -49,14 +54,20 @@ class TestSession(private val response: Response, random: Random) {
     }
 
     /**
-     * The strength the sensor measured. When a pulse is too weak to measure, the calibrated strength is corrected
-     * by the last measured difference, because a foot that presses harder weakens every pulse.
+     * The strength the sensor measured, when the pulse should stand out from the noise. A weaker pulse gets its
+     * calibrated strength, corrected by how the visible ones arrived: a foot that presses harder weakens them all.
      */
     private fun delivered(step: Step, check: SignalCheck?): Double {
-        val strongest = response.strongest
-        if (strongest != null && check != null && check.vibration >= 5 * check.noise) {
-            offsetDb = 20 * log10(check.vibration / strongest) - step.db
+        val expected = response.vibration(step.level)
+        if (expected == null || check == null) return step.db
+        val difference = 20 * log10(check.vibration / expected)
+        if (expected >= 2 * check.noise) {
+            differences.removeFirst()
+            differences.addLast(difference)
+            return step.db + difference
         }
+        // Something else shook the phone. The person got that vibration, but it says nothing about later pulses.
+        if (check.vibration >= 3 * check.noise) return step.db + difference
         return step.db + offsetDb
     }
 

@@ -36,11 +36,10 @@ class MotionSensor(context: Context) : SensorEventListener {
 
     @Synchronized
     override fun onSensorChanged(event: SensorEvent) {
-        if (count == 0) {
-            // A few phones count sensor time from another moment than the system clock.
-            val late = SystemClock.elapsedRealtimeNanos() - event.timestamp
-            offsetNs = if (abs(late) > 1_000_000_000L) late else 0
-        }
+        // A few phones count sensor time from another moment than the system clock. The first reading can be an old one,
+        // so a reading that is much fresher corrects the difference.
+        val late = SystemClock.elapsedRealtimeNanos() - event.timestamp
+        if (count == 0 || late < offsetNs - 1_000_000_000L) offsetNs = if (abs(late) > 1_000_000_000L) late else 0
         val i = count % SIZE
         times[i] = event.timestamp + offsetNs
         for (axis in 0..2) axes[axis][i] = event.values[axis]
