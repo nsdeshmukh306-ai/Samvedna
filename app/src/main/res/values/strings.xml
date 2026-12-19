@@ -1,4 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Samvedna</string>
+    <string name="app_name_devanagari" translatable="false">संवेदना</string>
+
+    <!-- Used on several screens -->
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="me">Me</string>
+    <string name="right_finger">Right finger</string>
+    <string name="left_finger">Left finger</string>
+    <string name="right_foot">Right foot</string>
+    <string name="left_foot">Left foot</string>
+    <string name="not_a_diagnosis">Samvedna detects reduced vibration sensation. It does not diagnose the cause.</string>
+
+    <!-- Home -->
+    <string name="tagline">Check the feeling in your feet and fingers</string>
+    <string name="start_test">Start a test</string>
+    <string name="start_test_note">Sit down first. It takes about two minutes.</string>
+    <string name="last_result">Last result</string>
+    <string name="past_results">Past results</string>
+    <string name="check_phone">Check this phone</string>
+    <string name="about">About and safety</string>
+
+    <!-- Before a test -->
+    <string name="where_title">What do you want to test?</string>
+    <string name="who_title">Who is being tested?</string>
+    <string name="someone_else">Someone else</string>
+    <string name="person_hint">Name or code, such as P1</string>
+    <string name="questions_title">Two questions first</string>
+    <string name="ask_wound">Is there a cut, blister or sore on the skin you want to test?</string>
+    <string name="wound_stop">Do not test on broken skin. Please show it to a doctor. You can go back and test another place.</string>
+    <string name="ask_symptoms">Do you have pain, burning, tingling or numbness in your feet or hands?</string>
+    <string name="ready_title">Get ready</string>
+    <string name="ready_finger_1">Sit at a table. Lay the phone on a folded cloth.</string>
+    <string name="ready_finger_2">Tap Start, then rest your index finger on the circle. Do not press.</string>
+    <string name="ready_finger_3">Answer each time you feel a buzz. Some rounds have no buzz.</string>
+    <string name="ready_foot_1">Sit on a chair. Put a folded cloth on the floor.</string>
+    <string name="ready_foot_2">Tap Start, then lay the phone on the cloth with its screen down.</string>
+    <string name="ready_foot_3">Rest your bare foot on the phone, lightly. The voice will guide you.</string>
+    <string name="never_stand">Stay seated. Never stand on the phone.</string>
+    <string name="answer_title">How will you answer?</string>
+    <string name="answer_tap">Tap the button</string>
+    <string name="answer_voice">Say “haan” (yes)</string>
+    <string name="answer_remote">Press the button of wired earphones or of a camera remote</string>
+    <string name="voice_note">The phone listens for any voice after each buzz. No sound is saved.</string>
+    <string name="voice_denied">The microphone is not allowed. Allow it in the phone\'s settings, or choose another way to answer.</string>
+    <string name="sound_off">The sound is off. Turn it up to hear the guide.</string>
+    <string name="no_speech">This phone has no voice for this language. Ask someone to read the steps to you, or add a voice in the phone\'s settings.</string>
+    <string name="open_speech_settings">Open voice settings</string>
+    <string name="frequency_title">Vibration</string>
+    <string name="frequency_own">Normal</string>
+    <string name="frequency_80">80 Hz (experimental)</string>
+    <string name="begin">Start</string>
+    <string name="cannot_test">This phone can only switch its motor on and off, so it cannot run the test.</string>
+
+    <!-- During a test. These are also spoken. -->
+    <string name="stage_place_right_finger">Lay the phone on a folded cloth. Rest your right index finger on the circle. Do not press.</string>
+    <string name="stage_place_left_finger">Lay the phone on a folded cloth. Rest your left index finger on the circle. Do not press.</string>
+    <string name="stage_place_foot">Stay seated. Lay the phone on the folded cloth, with its screen down.</string>
+    <string name="stage_rest_right_foot">Good. Now rest your bare right foot on the phone, lightly. Never stand on it.</string>
+    <string name="stage_rest_left_foot">Good. Now rest your bare left foot on the phone, lightly. Never stand on it.</string>
+    <string name="stage_voice_check">Now say haan, loud and clear.</string>
+    <string name="stage_cannot_hear">I could not hear you. Please look at the screen.</string>
+    <string name="stage_calibrating">Keep still. The phone is measuring its own vibration.</string>
+    <string name="stage_cannot_measure">I could not measure the vibration. Please look at the screen.</string>
+    <string name="stage_practice_tap">Practice. When you feel a buzz, tap the blue button.</string>
+    <string name="stage_practice_voice">Practice. When you feel a buzz, say haan.</string>
+    <string name="stage_practice_remote">Practice. When you feel a buzz, press your button.</string>
+    <string name="stage_practice_again">Let us try once more. If you feel nothing, just wait.</string>
+    <string name="stage_rounds">The test starts now. The buzz gets weaker, and sometimes there is none. Answer only when you feel it.</string>
+    <string name="stage_keep_still_finger">Rest your finger on the circle, and keep the phone still.</string>
+    <string name="stage_keep_still_foot">Rest your foot on the phone, and keep it still.</string>
+    <string name="stage_finished_finger">Finished. You can lift your finger.</string>
+    <string name="stage_finished_foot">Finished. You can pick up the phone.</string>
+    <string name="finger_here">Finger here</string>
+    <string name="felt_it">I felt it</string>
+    <string name="stop">Stop</string>
+    <string name="try_again">Try again</string>
+    <string name="use_button">Answer with a button</string>
+    <string name="without_measuring">Continue without measuring</string>
+    <string name="hint_hear">Speak louder, or move to a quieter place.</string>
+    <string name="hint_measure">Use a firm surface and keep still. Check that vibration is switched on in the phone\'s settings.</string>
+
+    <!-- Result -->
+    <string name="steady">Steady</string>
+    <string name="steady_action">No clear change. Continue your regular foot checks.</string>
+    <string name="repeat">Repeat</string>
+    <string name="repeat_action">Please try again on a firm surface.</string>
+    <string name="check">Check</string>
+    <string name="check_action_foot">Please get your feet examined.</string>
+    <string name="check_action_finger">Please get your hands and feet examined.</string>
+    <string name="baseline">Starting point</string>
+    <string name="baseline_action">Saved. Test again on another day, so the app can compare.</string>
+    <string name="reason_symptoms">You have pain, burning, tingling or numbness. That needs a medical check, whatever this test shows.</string>
+    <string name="reason_above_range">You did not feel this phone\'s strongest buzz. Your limit is above the phone\'s range, so there is no number.</string>
+    <string name="reason_rose">You needed a buzz %1$s times as strong as your usual one.</string>
+    <string name="reason_usual">This is close to your usual result.</string>
+    <string name="reason_no_baseline">One test alone cannot tell whether your feeling is normal.</string>
+    <string name="reason_guessing">You answered several rounds that had no buzz.</string>
+    <string name="reason_uncertain">Your answers did not agree well enough.</string>
+    <string name="reason_movement">The phone moved too often.</string>
+    <string name="listen">Listen</string>
+    <string name="weakest_title">Weakest buzz you can feel</string>
+    <string name="weakest_value">%1$s of this phone\'s strongest buzz</string>
+    <string name="weakest_range">Likely between %1$s and %2$s</string>
+    <string name="weakest_above">Stronger than this phone can make</string>
+    <string name="weakest_below">You felt even the weakest buzz this phone can make</string>
+    <string name="scale_weak">Weak buzz</string>
+    <string name="scale_strong">Strong buzz</string>
+    <string name="marker_now">Now</string>
+    <string name="marker_usual">Usual</string>
+    <string name="quality_title">Test quality</string>
+    <string name="quality_value">%1$d out of 100</string>
+    <string name="quality_false">Answers when there was no buzz</string>
+    <string name="quality_repeats">Rounds repeated</string>
+    <string name="count_of">%1$d of %2$d</string>
+    <string name="rounds_title">Every round of this test</string>
+    <string name="rounds_note">The app picks each next strength from your answers.</string>
+    <string name="legend_felt">Felt</string>
+    <string name="legend_not_felt">Not felt</string>
+    <string name="legend_silent">No buzz, no answer</string>
+    <string name="legend_false">No buzz, but answered</string>
+    <string name="details_title">Measurements</string>
+    <string name="detail_threshold">Weakest buzz felt</string>
+    <string name="detail_uncertainty">Uncertainty</string>
+    <string name="detail_strongest">Strongest buzz</string>
+    <string name="detail_unmeasured">Not measured on this surface</string>
+    <string name="detail_frequency">Frequency</string>
+    <string name="detail_rounds">Rounds with and without a buzz</string>
+    <string name="detail_time">Time</string>
+    <string name="seconds">%1$d seconds</string>
+    <string name="test_again">Test again</string>
+
+    <!-- Past results -->
+    <string name="no_results">No results yet.</string>
+    <string name="trend_title">Weakest buzz felt, test by test</string>
+    <string name="trend_up">Needs a stronger buzz</string>
+    <string name="trend_down">Feels a weaker buzz</string>
+    <string name="trend_usual">Usual</string>
+    <string name="trend_limit">Check above this line</string>
+    <string name="share">Share as a spreadsheet</string>
+    <string name="delete_all">Delete all results</string>
+    <string name="delete_question">Delete every result on this phone? This cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="keep">Keep</string>
+
+    <!-- Phone check -->
+    <string name="phone_intro">Lay the phone on a folded cloth and tap Measure. It will buzz ten times and measure itself.</string>
+    <string name="measure">Measure</string>
+    <string name="measuring">Measuring. Do not touch the phone.</string>
+    <string name="phone_ok">This phone can run the test.</string>
+    <string name="phone_unseen">The motion sensor could not see the motor. Try a firmer surface.</string>
+    <string name="phone_strength">Strength control</string>
+    <string name="phone_frequency">Motor frequency</string>
+    <string name="phone_sensor">Motion sensor</string>
+    <string name="phone_rate">%1$d readings a second</string>
+    <string name="phone_80_hz">80 Hz</string>
+    <string name="phone_sweep">Measured vibration at each motor setting</string>
+    <string name="phone_sweep_x">Motor setting</string>
+
+    <!-- About -->
+    <string name="about_does">What it does</string>
+    <string name="about_does_text">It finds the weakest vibration you can feel, and compares it with your own earlier results. The phone\'s motion sensor checks every buzz. Some rounds have no buzz, to catch guessing.</string>
+    <string name="about_not">What it cannot do</string>
+    <string name="about_not_text">It does not diagnose disease. A steady result is not an all-clear: some nerve damage does not change vibration sense. This is a prototype, and its rules have not been tested in patients.</string>
+    <string name="about_safe">Stay safe</string>
+    <string name="about_safe_text">Sit down for every test, and never stand on the phone. Do not test on broken skin. If a foot has a wound, or turns red, hot or swollen, see a doctor now.</string>
+    <string name="about_data">Your data</string>
+    <string name="about_data_text">Results stay on this phone unless you share them. The app has no internet access, and no sound is recorded.</string>
 </resources>

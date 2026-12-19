@@ -48,6 +48,17 @@ class HistoryTest {
         assertEquals(listOf(measured.copy(person = "A B C")), store.all())
     }
 
+    /** Excel reads a file without a byte order mark in the old Windows encoding, and then spoils names in Marathi. */
+    @Test
+    fun theSharedCopyOpensCorrectlyInExcel() {
+        val store = HistoryStore(file)
+        store.add(measured)
+        val copy = File(folder.root, "copy.csv")
+        store.copyForSpreadsheet(copy)
+        assertEquals("\uFEFF" + file.readText(), copy.readText())
+        assertEquals(listOf(measured), HistoryStore(copy).all())
+    }
+
     @Test
     fun deletingLeavesNothing() {
         val store = HistoryStore(file)

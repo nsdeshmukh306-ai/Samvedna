@@ -1,6 +1,7 @@
 package app.samvedna.run
 
 import app.samvedna.core.Response
+import app.samvedna.core.Round
 import app.samvedna.core.Samples
 import app.samvedna.core.SignalCheck
 import app.samvedna.core.SignalVerdict
@@ -48,6 +49,27 @@ class Setup(val person: String, val site: Site, val symptoms: Boolean, val byVoi
 
 const val PULSE_MS = 500L
 
+/** The motor needs a moment to stop, and the last readings need a moment to arrive. */
+private const val SETTLE_MS = 60L
+
+private const val MS = 1_000_000L
+
+/** Plays one pulse and measures it, up to three times when the phone moves. */
+suspend fun Phone.measure(level: Int): SignalCheck? {
+    repeat(3) {
+        delay(450)
+        val startNs = nowNs()
+        play(level)
+        delay(PULSE_MS + SETTLE_MS)
+        val check = check(startNs, startNs + PULSE_MS * MS, pulsePlayed = true, expected = null)
+        if (check?.verdict == SignalVerdict.OK) return check
+    }
+    return null
+}
+
+private fun Phone.check(startNs: Long, endNs: Long, pulsePlayed: Boolean, expected: Double?): SignalCheck? =
+    checkRound(readings(startNs - 400 * MS, endNs), startNs, endNs, pulsePlayed, expected)
+
 /**
  * Runs one whole test: placing the phone, measuring its motor, a practice buzz, and then the rounds.
  * Nothing on the way tells a silent round from a real one.
@@ -59,9 +81,16 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
     private val currentProgress = MutableStateFlow(0f)
     val progress: StateFlow<Float> = currentProgress
 
+    /** The rounds that counted so far. */
+    val rounds: List<Round> get() = session?.rounds.orEmpty()
+
+    /** Turns false when the phone cannot hear the person and they choose a button instead. */
+    var byVoice = setup.byVoice
+        private set
+
     private val answers = Channel<Long>(Channel.UNLIMITED)
     private val decisions = Channel<Boolean>(Channel.CONFLATED)
-    private var byVoice = setup.byVoice
+    private var session: TestSession? = null
     private var fingerOnScreen = false
     private var fingerLifted = false
 
@@ -88,7 +117,7 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         val response = calibrate()
         practise()
         enter(Stage.ROUNDS)
-        val session = TestSession(response, random)
+        val session = TestSession(response, random).also { this.session = it }
         while (session.finish == null) playRound(session, response)
         val seconds = ((phone.nowNs() - startNs) / 1_000_000_000L).toInt()
         enter(Stage.FINISHED)
@@ -142,7 +171,7 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
     private suspend fun calibrate(): Response {
         while (true) {
             enter(Stage.CALIBRATING)
-            val pulses = Response.CALIBRATION_LEVELS.mapNotNull { level -> measure(level)?.let { level to it } }
+            val pulses = Response.CALIBRATION_LEVELS.mapNotNull { level -> phone.measure(level)?.let { level to it } }
             val complete = pulses.size == Response.CALIBRATION_LEVELS.size
             val response = if (complete) Response.measured(pulses) else null
             if (response != null) return response
@@ -151,19 +180,6 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
             putInPlace()
             if (!tryAgain) return Response.assumed()
         }
-    }
-
-    /** Plays one pulse and measures it, up to three times when the phone moves. */
-    private suspend fun measure(level: Int): SignalCheck? {
-        repeat(3) {
-            delay(450)
-            val startNs = phone.nowNs()
-            phone.play(level)
-            delay(PULSE_MS + SETTLE_MS)
-            val check = check(startNs, startNs + PULSE_MS * MS, pulsePlayed = true, expected = null)
-            if (check?.verdict == SignalVerdict.OK) return check
-        }
-        return null
     }
 
     /** One buzz at full strength, explained once more when there is no answer. Some people will not feel it at all. */
@@ -183,7 +199,7 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         val check = if (fingerLifted && !setup.site.isFoot) {
             SignalCheck(SignalVerdict.MOVED, vibration = 0.0, noise = 0.0, shift = 0.0, frequencyHz = 0.0)
         } else {
-            check(startNs, endNs, pulsePlayed = !plan.silent, expected = level?.let(response::vibration))
+            phone.check(startNs, endNs, pulsePlayed = !plan.silent, expected = level?.let(response::vibration))
         }
         session.record(plan, felt = answerNs != null, check)
         currentProgress.value = min(session.rounds.size, 19) / 20f
@@ -211,14 +227,5 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         val answerNs = withTimeoutOrNull(1_500) { answers.receiveAsFlow().first { it >= earliestNs } }
         return startNs to answerNs
     }
-
-    private fun check(startNs: Long, endNs: Long, pulsePlayed: Boolean, expected: Double?): SignalCheck? =
-        checkRound(phone.readings(startNs - 400 * MS, endNs), startNs, endNs, pulsePlayed, expected)
-
-    private companion object {
-        const val MS = 1_000_000L
-
-        /** The motor needs a moment to stop, and the last readings need a moment to arrive. */
-        const val SETTLE_MS = 60L
-    }
 }
+

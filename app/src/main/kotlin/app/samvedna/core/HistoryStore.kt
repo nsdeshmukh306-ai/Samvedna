@@ -20,6 +20,9 @@ class HistoryStore(private val file: File) {
         file.appendText(line + "\n")
     }
 
+    /** A copy to hand to other apps. Excel needs the mark at the start to read names in Indian languages. */
+    fun copyForSpreadsheet(target: File) = target.writeText("\uFEFF" + file.readText())
+
     fun clear() {
         file.delete()
     }
