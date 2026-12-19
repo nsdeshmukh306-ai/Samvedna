@@ -1,5 +1,7 @@
 # Samvedna Prototype Implementation Plan
 
+> This is the plan as it was written before the build. Some names and rules changed along the way. [design.md](design.md) describes what was built.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A native Android app that finds the weakest vibration a person can feel, checks every pulse with the phone's own motion sensor, and gives one clear next step, offline.
