@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used on several screens -->
+    <string name="back">वापस जाएँ</string>
+    <string name="next">आगे बढ़ें</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="me">मैं</string>
+    <string name="right_finger">दाईं उँगली</string>
+    <string name="left_finger">बाईं उँगली</string>
+    <string name="right_foot">दायाँ पैर</string>
+    <string name="left_foot">बायाँ पैर</string>
+    <string name="not_a_diagnosis">संवेदना यह पहचानती है कि कंपन का एहसास कम हुआ है या नहीं। यह उसका कारण नहीं बताती।</string>
+
+    <!-- Home -->
+    <string name="tagline">अपने पैरों और उँगलियों का एहसास जाँचें</string>
+    <string name="start_test">जाँच शुरू करें</string>
+    <string name="start_test_note">पहले बैठ जाएँ। इसमें लगभग दो मिनट लगते हैं।</string>
+    <string name="last_result">पिछला नतीजा</string>
+    <string name="past_results">पुराने नतीजे</string>
+    <string name="check_phone">इस फ़ोन को जाँचें</string>
+    <string name="about">जानकारी और सुरक्षा</string>
+
+    <!-- Before a test -->
+    <string name="where_title">क्या जाँचना है?</string>
+    <string name="who_title">जाँच किसकी हो रही है?</string>
+    <string name="someone_else">कोई और</string>
+    <string name="person_hint">नाम या कोड, जैसे P1</string>
+    <string name="questions_title">पहले दो सवाल</string>
+    <string name="ask_wound">जिस जगह की जाँच करनी है, क्या वहाँ कोई कट, छाला या घाव है?</string>
+    <string name="wound_stop">कटी-फटी त्वचा पर जाँच न करें। इसे डॉक्टर को दिखाएँ। आप वापस जाकर दूसरी जगह की जाँच कर सकते हैं।</string>
+    <string name="ask_symptoms">क्या आपके पैरों या हाथों में दर्द, जलन, झुनझुनी या सुन्नपन है?</string>
+    <string name="ready_title">तैयार हो जाएँ</string>
+    <string name="ready_finger_1">मेज़ के पास बैठें। फ़ोन को मोड़े हुए कपड़े पर रखें।</string>
+    <string name="ready_finger_2">“शुरू करें” दबाएँ, फिर अँगूठे के पास वाली उँगली गोले पर रखें। ज़ोर से न दबाएँ।</string>
+    <string name="ready_finger_3">जब भी कंपन महसूस हो, जवाब दें। कभी-कभी कंपन नहीं होगा।</string>
+    <string name="ready_foot_1">कुर्सी पर बैठें। मोड़ा हुआ कपड़ा ज़मीन पर रखें।</string>
+    <string name="ready_foot_2">“शुरू करें” दबाएँ, फिर फ़ोन को कपड़े पर उल्टा रखें, स्क्रीन नीचे।</string>
+    <string name="ready_foot_3">अपना नंगा पैर फ़ोन पर हल्के से रखें। आवाज़ आपको आगे बताएगी।</string>
+    <string name="never_stand">बैठे रहें। फ़ोन पर कभी खड़े न हों।</string>
+    <string name="answer_title">आप जवाब कैसे देंगे?</string>
+    <string name="answer_tap">बटन दबाएँ</string>
+    <string name="answer_voice">“हाँ” बोलें</string>
+    <string name="answer_remote">तार वाले ईयरफ़ोन या कैमरा रिमोट का बटन दबाएँ</string>
+    <string name="voice_note">हर कंपन के बाद फ़ोन किसी भी आवाज़ को सुनता है। कोई आवाज़ सहेजी नहीं जाती।</string>
+    <string name="voice_denied">माइक्रोफ़ोन की अनुमति नहीं मिली। फ़ोन की सेटिंग में अनुमति दें, या जवाब देने का दूसरा तरीका चुनें।</string>
+    <string name="sound_off">आवाज़ बंद है। निर्देश सुनने के लिए आवाज़ बढ़ाएँ।</string>
+    <string name="no_speech">इस फ़ोन में इस भाषा की आवाज़ नहीं है। किसी से निर्देश पढ़कर सुनाने को कहें, या फ़ोन की सेटिंग में आवाज़ जोड़ें।</string>
+    <string name="open_speech_settings">आवाज़ की सेटिंग खोलें</string>
+    <string name="frequency_title">कंपन</string>
+    <string name="frequency_own">सामान्य</string>
+    <string name="frequency_80">80 Hz (प्रयोग)</string>
+    <string name="begin">शुरू करें</string>
+    <string name="cannot_test">यह फ़ोन मोटर को सिर्फ़ चालू और बंद कर सकता है, इसलिए इस पर जाँच नहीं हो सकती।</string>
+
+    <!-- During a test. These are also spoken. -->
+    <string name="stage_place_right_finger">फ़ोन को मोड़े हुए कपड़े पर रखें। दाएँ हाथ की, अँगूठे के पास वाली उँगली गोले पर रखें। ज़ोर से न दबाएँ।</string>
+    <string name="stage_place_left_finger">फ़ोन को मोड़े हुए कपड़े पर रखें। बाएँ हाथ की, अँगूठे के पास वाली उँगली गोले पर रखें। ज़ोर से न दबाएँ।</string>
+    <string name="stage_place_foot">बैठे रहें। फ़ोन को मोड़े हुए कपड़े पर उल्टा रखें, स्क्रीन नीचे।</string>
+    <string name="stage_rest_right_foot">ठीक है। अब अपना दायाँ नंगा पैर फ़ोन पर हल्के से रखें। फ़ोन पर कभी खड़े न हों।</string>
+    <string name="stage_rest_left_foot">ठीक है। अब अपना बायाँ नंगा पैर फ़ोन पर हल्के से रखें। फ़ोन पर कभी खड़े न हों।</string>
+    <string name="stage_voice_check">अब ज़ोर से और साफ़ बोलें, हाँ।</string>
+    <string name="stage_cannot_hear">मुझे आपकी आवाज़ सुनाई नहीं दी। कृपया स्क्रीन देखें।</string>
+    <string name="stage_calibrating">हिलें नहीं। फ़ोन अपना कंपन नाप रहा है।</string>
+    <string name="stage_cannot_measure">कंपन नापा नहीं जा सका। कृपया स्क्रीन देखें।</string>
+    <string name="stage_practice_tap">पहले अभ्यास करें। कंपन महसूस होते ही नीला बटन दबाएँ।</string>
+    <string name="stage_practice_voice">पहले अभ्यास करें। कंपन महसूस होते ही हाँ बोलें।</string>
+    <string name="stage_practice_remote">पहले अभ्यास करें। कंपन महसूस होते ही अपना बटन दबाएँ।</string>
+    <string name="stage_practice_again">एक बार फिर करते हैं। कुछ महसूस न हो, तो बस रुकें।</string>
+    <string name="stage_rounds">अब जाँच शुरू होती है। कंपन कम होता जाएगा, और कभी-कभी होगा ही नहीं। महसूस हो, तभी जवाब दें।</string>
+    <string name="stage_keep_still_finger">उँगली गोले पर रखें, और फ़ोन को हिलने न दें।</string>
+    <string name="stage_keep_still_foot">पैर फ़ोन पर रखें, और फ़ोन को हिलने न दें।</string>
+    <string name="stage_finished_finger">जाँच पूरी हुई। अब आप उँगली हटा सकते हैं।</string>
+    <string name="stage_finished_foot">जाँच पूरी हुई। अब आप फ़ोन उठा सकते हैं।</string>
+    <string name="finger_here">उँगली यहाँ</string>
+    <string name="felt_it">महसूस हुआ</string>
+    <string name="stop">रोकें</string>
+    <string name="try_again">फिर कोशिश करें</string>
+    <string name="use_button">बटन से जवाब दें</string>
+    <string name="without_measuring">बिना नापे आगे बढ़ें</string>
+    <string name="hint_hear">थोड़ा ज़ोर से बोलें, या शांत जगह पर जाएँ।</string>
+    <string name="hint_measure">फ़ोन को सख़्त सतह पर रखें और हिलें नहीं। देख लें कि फ़ोन की सेटिंग में कंपन (वाइब्रेशन) चालू है।</string>
+
+    <!-- Result -->
+    <string name="steady">स्थिर</string>
+    <string name="steady_action">कोई साफ़ बदलाव नहीं। पैरों की नियमित जाँच जारी रखें।</string>
+    <string name="repeat">दोहराएँ</string>
+    <string name="repeat_action">कृपया सख़्त सतह पर फिर से जाँच करें।</string>
+    <string name="check">जाँच कराएँ</string>
+    <string name="check_action_foot">कृपया डॉक्टर से अपने पैरों की जाँच कराएँ।</string>
+    <string name="check_action_finger">कृपया डॉक्टर से अपने हाथों और पैरों की जाँच कराएँ।</string>
+    <string name="baseline">शुरुआती नतीजा</string>
+    <string name="baseline_action">नतीजा सहेज लिया गया। किसी और दिन फिर जाँच करें, ताकि तुलना हो सके।</string>
+    <string name="reason_symptoms">आपको दर्द, जलन, झुनझुनी या सुन्नपन है। इस जाँच में कुछ भी आए, डॉक्टर को दिखाना ज़रूरी है।</string>
+    <string name="reason_above_range">आपको इस फ़ोन का सबसे तेज़ कंपन महसूस नहीं हुआ। आपकी सीमा फ़ोन की पहुँच से ऊपर है, इसलिए कोई अंक नहीं दिया गया।</string>
+    <string name="reason_rose">इस बार आपको सामान्य से %1$s गुना तेज़ कंपन की ज़रूरत पड़ी।</string>
+    <string name="reason_usual">यह आपके सामान्य नतीजे के करीब है।</string>
+    <string name="reason_no_baseline">सिर्फ़ एक जाँच से यह पता नहीं चलता कि आपका एहसास सामान्य है या नहीं।</string>
+    <string name="reason_guessing">आपने कई बार तब जवाब दिया, जब कंपन नहीं था।</string>
+    <string name="reason_uncertain">आपके जवाब आपस में ठीक से मेल नहीं खाए।</string>
+    <string name="reason_movement">फ़ोन बहुत बार हिला।</string>
+    <string name="listen">सुनें</string>
+    <string name="weakest_title">सबसे हल्का कंपन जो आपको महसूस होता है</string>
+    <string name="weakest_value">इस फ़ोन के सबसे तेज़ कंपन का %1$s</string>
+    <string name="weakest_range">संभवतः %1$s और %2$s के बीच</string>
+    <string name="weakest_above">इस फ़ोन की क्षमता से ज़्यादा तेज़</string>
+    <string name="weakest_below">आपको इस फ़ोन का सबसे हल्का कंपन भी महसूस हुआ</string>
+    <string name="scale_weak">हल्का कंपन</string>
+    <string name="scale_strong">तेज़ कंपन</string>
+    <string name="marker_now">अभी</string>
+    <string name="marker_usual">सामान्य</string>
+    <string name="quality_title">जाँच की गुणवत्ता</string>
+    <string name="quality_value">100 में से %1$d</string>
+    <string name="quality_false">बिना कंपन के दिए गए जवाब</string>
+    <string name="quality_repeats">दोहराए गए दौर</string>
+    <string name="count_of">%2$d में से %1$d</string>
+    <string name="rounds_title">इस जाँच का हर दौर</string>
+    <string name="rounds_note">ऐप आपके जवाबों से तय करता है कि अगला कंपन कितना तेज़ हो।</string>
+    <string name="legend_felt">महसूस हुआ</string>
+    <string name="legend_not_felt">महसूस नहीं हुआ</string>
+    <string name="legend_silent">कंपन नहीं, जवाब नहीं</string>
+    <string name="legend_false">कंपन नहीं, फिर भी जवाब</string>
+    <string name="details_title">नाप</string>
+    <string name="detail_threshold">महसूस हुआ सबसे हल्का कंपन</string>
+    <string name="detail_uncertainty">अनिश्चितता</string>
+    <string name="detail_strongest">सबसे तेज़ कंपन</string>
+    <string name="detail_unmeasured">इस सतह पर नापा नहीं गया</string>
+    <string name="detail_frequency">आवृत्ति</string>
+    <string name="detail_rounds">कंपन वाले और बिना कंपन वाले दौर</string>
+    <string name="detail_time">समय</string>
+    <string name="seconds">%1$d सेकंड</string>
+    <string name="test_again">फिर से जाँच करें</string>
+
+    <!-- Past results -->
+    <string name="no_results">अभी कोई नतीजा नहीं है।</string>
+    <string name="trend_title">हर जाँच में महसूस हुआ सबसे हल्का कंपन</string>
+    <string name="trend_up">ज़्यादा तेज़ कंपन चाहिए</string>
+    <string name="trend_down">हल्का कंपन भी महसूस होता है</string>
+    <string name="trend_usual">सामान्य</string>
+    <string name="trend_limit">इस रेखा से ऊपर जाँच कराएँ</string>
+    <string name="share">स्प्रेडशीट के रूप में भेजें</string>
+    <string name="delete_all">सारे नतीजे मिटाएँ</string>
+    <string name="delete_question">इस फ़ोन के सारे नतीजे मिटाएँ? ये वापस नहीं आएँगे।</string>
+    <string name="delete">मिटाएँ</string>
+    <string name="keep">रहने दें</string>
+
+    <!-- Phone check -->
+    <string name="phone_intro">फ़ोन को मोड़े हुए कपड़े पर रखें और “नापें” दबाएँ। फ़ोन दस बार कंपन करेगा और उसे नापेगा।</string>
+    <string name="measure">नापें</string>
+    <string name="measuring">नाप रहा है। फ़ोन को न छुएँ।</string>
+    <string name="phone_ok">इस फ़ोन पर जाँच हो सकती है।</string>
+    <string name="phone_unseen">मोशन सेंसर मोटर का कंपन नहीं पकड़ सका। ज़्यादा सख़्त सतह पर रखकर देखें।</string>
+    <string name="phone_strength">कंपन कम-ज़्यादा करना</string>
+    <string name="phone_frequency">मोटर की आवृत्ति</string>
+    <string name="phone_sensor">मोशन सेंसर</string>
+    <string name="phone_rate">हर सेकंड %1$d नाप</string>
+    <string name="phone_80_hz">80 Hz</string>
+    <string name="phone_sweep">मोटर की हर सेटिंग पर नापा गया कंपन</string>
+    <string name="phone_sweep_x">मोटर की सेटिंग</string>
+
+    <!-- About -->
+    <string name="about_does">यह क्या करता है</string>
+    <string name="about_does_text">यह सबसे हल्का कंपन ढूँढता है जो आपको महसूस होता है, और उसे आपके पुराने नतीजों से मिलाता है। फ़ोन का मोशन सेंसर हर कंपन को जाँचता है। कुछ दौर में कंपन नहीं होता, ताकि अंदाज़े से दिए गए जवाब पकड़े जा सकें।</string>
+    <string name="about_not">यह क्या नहीं कर सकता</string>
+    <string name="about_not_text">यह बीमारी का पता नहीं लगाता। “स्थिर” नतीजे का मतलब यह नहीं कि सब ठीक है: नसों के कुछ नुकसान में कंपन का एहसास नहीं बदलता। यह एक प्रोटोटाइप है, और इसके नियम मरीज़ों पर परखे नहीं गए हैं।</string>
+    <string name="about_safe">सुरक्षित रहें</string>
+    <string name="about_safe_text">हर जाँच बैठकर करें, और फ़ोन पर कभी खड़े न हों। कटी-फटी त्वचा पर जाँच न करें। पैर में घाव हो, या पैर लाल, गरम या सूजा हुआ हो, तो तुरंत डॉक्टर को दिखाएँ।</string>
+    <string name="about_data">आपका डेटा</string>
+    <string name="about_data_text">नतीजे इसी फ़ोन में रहते हैं, जब तक आप उन्हें न भेजें। ऐप इंटरनेट का इस्तेमाल नहीं कर सकता, और कोई आवाज़ रिकॉर्ड नहीं होती।</string>
+</resources>

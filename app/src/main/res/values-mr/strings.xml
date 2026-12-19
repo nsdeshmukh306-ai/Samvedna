@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used on several screens -->
+    <string name="back">मागे जा</string>
+    <string name="next">पुढे जा</string>
+    <string name="yes">हो</string>
+    <string name="no">नाही</string>
+    <string name="me">मी</string>
+    <string name="right_finger">उजवे बोट</string>
+    <string name="left_finger">डावे बोट</string>
+    <string name="right_foot">उजवे पाऊल</string>
+    <string name="left_foot">डावे पाऊल</string>
+    <string name="not_a_diagnosis">कंपनाची जाणीव कमी झाली आहे का, हे संवेदना ओळखते. त्याचे कारण ती सांगत नाही.</string>
+
+    <!-- Home -->
+    <string name="tagline">तुमच्या पावलांची आणि बोटांची जाणीव तपासा</string>
+    <string name="start_test">तपासणी सुरू करा</string>
+    <string name="start_test_note">आधी बसून घ्या. याला साधारण दोन मिनिटे लागतात.</string>
+    <string name="last_result">मागील निकाल</string>
+    <string name="past_results">आधीचे निकाल</string>
+    <string name="check_phone">हा फोन तपासा</string>
+    <string name="about">माहिती आणि सुरक्षितता</string>
+
+    <!-- Before a test -->
+    <string name="where_title">काय तपासायचे आहे?</string>
+    <string name="who_title">तपासणी कोणाची आहे?</string>
+    <string name="someone_else">दुसरे कोणी</string>
+    <string name="person_hint">नाव किंवा कोड, जसे P1</string>
+    <string name="questions_title">आधी दोन प्रश्न</string>
+    <string name="ask_wound">जिथे तपासणी करायची आहे, तिथे कापलेले, फोड किंवा जखम आहे का?</string>
+    <string name="wound_stop">जखम असलेल्या त्वचेवर तपासणी करू नका. ती डॉक्टरांना दाखवा. मागे जाऊन तुम्ही दुसऱ्या जागेची तपासणी करू शकता.</string>
+    <string name="ask_symptoms">तुमच्या पायांत किंवा हातांत वेदना, जळजळ, मुंग्या किंवा बधिरपणा आहे का?</string>
+    <string name="ready_title">तयार व्हा</string>
+    <string name="ready_finger_1">टेबलाजवळ बसा. फोन घडी केलेल्या कापडावर ठेवा.</string>
+    <string name="ready_finger_2">“सुरू करा” दाबा, मग अंगठ्याजवळचे बोट गोलावर ठेवा. दाब देऊ नका.</string>
+    <string name="ready_finger_3">कंपन जाणवले की प्रत्येक वेळी उत्तर द्या. काही वेळा कंपन नसेल.</string>
+    <string name="ready_foot_1">खुर्चीवर बसा. घडी केलेले कापड जमिनीवर ठेवा.</string>
+    <string name="ready_foot_2">“सुरू करा” दाबा, मग फोन कापडावर उलटा ठेवा, स्क्रीन खाली.</string>
+    <string name="ready_foot_3">तुमचे अनवाणी पाऊल फोनवर हलकेच ठेवा. पुढे काय करायचे ते आवाज सांगेल.</string>
+    <string name="never_stand">बसून राहा. फोनवर कधीही उभे राहू नका.</string>
+    <string name="answer_title">तुम्ही उत्तर कसे द्याल?</string>
+    <string name="answer_tap">बटण दाबा</string>
+    <string name="answer_voice">“हो” म्हणा</string>
+    <string name="answer_remote">वायरच्या इयरफोनचे किंवा कॅमेरा रिमोटचे बटण दाबा</string>
+    <string name="voice_note">प्रत्येक कंपनानंतर फोन कोणताही आवाज ऐकतो. आवाज साठवला जात नाही.</string>
+    <string name="voice_denied">मायक्रोफोनची परवानगी नाही. फोनच्या सेटिंगमध्ये परवानगी द्या, किंवा उत्तर देण्याची दुसरी पद्धत निवडा.</string>
+    <string name="sound_off">आवाज बंद आहे. सूचना ऐकण्यासाठी आवाज वाढवा.</string>
+    <string name="no_speech">या फोनमध्ये या भाषेचा आवाज नाही. कोणाला तरी सूचना वाचून दाखवायला सांगा, किंवा फोनच्या सेटिंगमध्ये आवाज जोडा.</string>
+    <string name="open_speech_settings">आवाजाची सेटिंग उघडा</string>
+    <string name="frequency_title">कंपन</string>
+    <string name="frequency_own">नेहमीचे</string>
+    <string name="frequency_80">80 Hz (प्रायोगिक)</string>
+    <string name="begin">सुरू करा</string>
+    <string name="cannot_test">हा फोन मोटर फक्त चालू आणि बंद करू शकतो, म्हणून यावर तपासणी होऊ शकत नाही.</string>
+
+    <!-- During a test. These are also spoken. -->
+    <string name="stage_place_right_finger">फोन घडी केलेल्या कापडावर ठेवा. उजव्या हाताचे, अंगठ्याजवळचे बोट गोलावर ठेवा. दाब देऊ नका.</string>
+    <string name="stage_place_left_finger">फोन घडी केलेल्या कापडावर ठेवा. डाव्या हाताचे, अंगठ्याजवळचे बोट गोलावर ठेवा. दाब देऊ नका.</string>
+    <string name="stage_place_foot">बसून राहा. फोन घडी केलेल्या कापडावर उलटा ठेवा, स्क्रीन खाली.</string>
+    <string name="stage_rest_right_foot">छान. आता तुमचे उजवे अनवाणी पाऊल फोनवर हलकेच ठेवा. फोनवर कधीही उभे राहू नका.</string>
+    <string name="stage_rest_left_foot">छान. आता तुमचे डावे अनवाणी पाऊल फोनवर हलकेच ठेवा. फोनवर कधीही उभे राहू नका.</string>
+    <string name="stage_voice_check">आता मोठ्याने आणि स्पष्ट म्हणा, हो.</string>
+    <string name="stage_cannot_hear">मला तुमचा आवाज ऐकू आला नाही. कृपया स्क्रीन पाहा.</string>
+    <string name="stage_calibrating">हलू नका. फोन स्वतःचे कंपन मोजत आहे.</string>
+    <string name="stage_cannot_measure">कंपन मोजता आले नाही. कृपया स्क्रीन पाहा.</string>
+    <string name="stage_practice_tap">आधी सराव करूया. कंपन जाणवताच निळे बटण दाबा.</string>
+    <string name="stage_practice_voice">आधी सराव करूया. कंपन जाणवताच हो म्हणा.</string>
+    <string name="stage_practice_remote">आधी सराव करूया. कंपन जाणवताच तुमचे बटण दाबा.</string>
+    <string name="stage_practice_again">पुन्हा एकदा करूया. काहीच जाणवले नाही, तर फक्त थांबा.</string>
+    <string name="stage_rounds">आता तपासणी सुरू होत आहे. कंपन कमी होत जाईल, आणि काही वेळा नसेलच. जाणवले, तरच उत्तर द्या.</string>
+    <string name="stage_keep_still_finger">बोट गोलावर ठेवा, आणि फोन हलू देऊ नका.</string>
+    <string name="stage_keep_still_foot">पाऊल फोनवर ठेवा, आणि फोन हलू देऊ नका.</string>
+    <string name="stage_finished_finger">तपासणी पूर्ण झाली. आता तुम्ही बोट उचलू शकता.</string>
+    <string name="stage_finished_foot">तपासणी पूर्ण झाली. आता तुम्ही फोन उचलू शकता.</string>
+    <string name="finger_here">बोट इथे</string>
+    <string name="felt_it">जाणवले</string>
+    <string name="stop">थांबवा</string>
+    <string name="try_again">पुन्हा प्रयत्न करा</string>
+    <string name="use_button">बटणाने उत्तर द्या</string>
+    <string name="without_measuring">न मोजता पुढे जा</string>
+    <string name="hint_hear">थोडे मोठ्याने बोला, किंवा शांत जागी जा.</string>
+    <string name="hint_measure">फोन टणक पृष्ठभागावर ठेवा आणि हलू नका. फोनच्या सेटिंगमध्ये कंपन (व्हायब्रेशन) चालू आहे का, ते पाहा.</string>
+
+    <!-- Result -->
+    <string name="steady">स्थिर</string>
+    <string name="steady_action">स्पष्ट बदल नाही. पायांची नियमित तपासणी चालू ठेवा.</string>
+    <string name="repeat">पुन्हा करा</string>
+    <string name="repeat_action">कृपया टणक पृष्ठभागावर पुन्हा तपासणी करा.</string>
+    <string name="check">तपासून घ्या</string>
+    <string name="check_action_foot">कृपया डॉक्टरांकडून तुमचे पाय तपासून घ्या.</string>
+    <string name="check_action_finger">कृपया डॉक्टरांकडून तुमचे हात आणि पाय तपासून घ्या.</string>
+    <string name="baseline">सुरुवातीचा निकाल</string>
+    <string name="baseline_action">निकाल साठवला आहे. तुलना करता यावी म्हणून वेगळ्या दिवशी पुन्हा तपासणी करा.</string>
+    <string name="reason_symptoms">तुम्हाला वेदना, जळजळ, मुंग्या किंवा बधिरपणा आहे. या तपासणीत काहीही आले, तरी डॉक्टरांना दाखवणे गरजेचे आहे.</string>
+    <string name="reason_above_range">तुम्हाला या फोनचे सर्वात जोरदार कंपन जाणवले नाही. तुमची मर्यादा फोनच्या आवाक्याबाहेर आहे, म्हणून आकडा दिलेला नाही.</string>
+    <string name="reason_rose">या वेळी तुम्हाला नेहमीपेक्षा %1$s पट जोरदार कंपन लागले.</string>
+    <string name="reason_usual">हे तुमच्या नेहमीच्या निकालाच्या जवळ आहे.</string>
+    <string name="reason_no_baseline">फक्त एका तपासणीवरून तुमची जाणीव सामान्य आहे की नाही, हे कळत नाही.</string>
+    <string name="reason_guessing">कंपन नसतानाही तुम्ही अनेकदा उत्तर दिले.</string>
+    <string name="reason_uncertain">तुमची उत्तरे एकमेकांशी नीट जुळली नाहीत.</string>
+    <string name="reason_movement">फोन खूप वेळा हलला.</string>
+    <string name="listen">ऐका</string>
+    <string name="weakest_title">तुम्हाला जाणवणारे सर्वात हलके कंपन</string>
+    <string name="weakest_value">या फोनच्या सर्वात जोरदार कंपनाच्या %1$s</string>
+    <string name="weakest_range">बहुधा %1$s ते %2$s दरम्यान</string>
+    <string name="weakest_above">या फोनच्या क्षमतेपेक्षा जास्त जोरदार</string>
+    <string name="weakest_below">तुम्हाला या फोनचे सर्वात हलके कंपनही जाणवले</string>
+    <string name="scale_weak">हलके कंपन</string>
+    <string name="scale_strong">जोरदार कंपन</string>
+    <string name="marker_now">आता</string>
+    <string name="marker_usual">नेहमीचे</string>
+    <string name="quality_title">तपासणीचा दर्जा</string>
+    <string name="quality_value">१०० पैकी %1$d</string>
+    <string name="quality_false">कंपन नसताना दिलेली उत्तरे</string>
+    <string name="quality_repeats">पुन्हा केलेल्या फेऱ्या</string>
+    <string name="count_of">%2$d पैकी %1$d</string>
+    <string name="rounds_title">या तपासणीची प्रत्येक फेरी</string>
+    <string name="rounds_note">पुढचे कंपन किती जोरदार असावे, हे ॲप तुमच्या उत्तरांवरून ठरवते.</string>
+    <string name="legend_felt">जाणवले</string>
+    <string name="legend_not_felt">जाणवले नाही</string>
+    <string name="legend_silent">कंपन नाही, उत्तर नाही</string>
+    <string name="legend_false">कंपन नाही, तरी उत्तर</string>
+    <string name="details_title">मोजमापे</string>
+    <string name="detail_threshold">जाणवलेले सर्वात हलके कंपन</string>
+    <string name="detail_uncertainty">अनिश्चितता</string>
+    <string name="detail_strongest">सर्वात जोरदार कंपन</string>
+    <string name="detail_unmeasured">या पृष्ठभागावर मोजले नाही</string>
+    <string name="detail_frequency">वारंवारता</string>
+    <string name="detail_rounds">कंपनासह आणि कंपनाशिवाय फेऱ्या</string>
+    <string name="detail_time">वेळ</string>
+    <string name="seconds">%1$d सेकंद</string>
+    <string name="test_again">पुन्हा तपासणी करा</string>
+
+    <!-- Past results -->
+    <string name="no_results">अजून निकाल नाहीत.</string>
+    <string name="trend_title">प्रत्येक तपासणीत जाणवलेले सर्वात हलके कंपन</string>
+    <string name="trend_up">जास्त जोरदार कंपन लागते</string>
+    <string name="trend_down">हलके कंपनही जाणवते</string>
+    <string name="trend_usual">नेहमीचे</string>
+    <string name="trend_limit">या रेषेच्या वर तपासून घ्या</string>
+    <string name="share">स्प्रेडशीट म्हणून पाठवा</string>
+    <string name="delete_all">सर्व निकाल पुसा</string>
+    <string name="delete_question">या फोनवरील सर्व निकाल पुसायचे का? ते परत मिळणार नाहीत.</string>
+    <string name="delete">पुसा</string>
+    <string name="keep">राहू द्या</string>
+
+    <!-- Phone check -->
+    <string name="phone_intro">फोन घडी केलेल्या कापडावर ठेवा आणि “मोजा” दाबा. फोन दहा वेळा कंपन करेल आणि ते मोजेल.</string>
+    <string name="measure">मोजा</string>
+    <string name="measuring">मोजत आहे. फोनला हात लावू नका.</string>
+    <string name="phone_ok">या फोनवर तपासणी होऊ शकते.</string>
+    <string name="phone_unseen">मोशन सेन्सरला मोटरचे कंपन जाणवले नाही. अधिक टणक पृष्ठभागावर ठेवून पाहा.</string>
+    <string name="phone_strength">कंपन कमी-जास्त करणे</string>
+    <string name="phone_frequency">मोटरची वारंवारता</string>
+    <string name="phone_sensor">मोशन सेन्सर</string>
+    <string name="phone_rate">दर सेकंदाला %1$d मोजमापे</string>
+    <string name="phone_80_hz">80 Hz</string>
+    <string name="phone_sweep">मोटरच्या प्रत्येक सेटिंगवर मोजलेले कंपन</string>
+    <string name="phone_sweep_x">मोटरची सेटिंग</string>
+
+    <!-- About -->
+    <string name="about_does">हे काय करते</string>
+    <string name="about_does_text">तुम्हाला जाणवणारे सर्वात हलके कंपन हे ॲप शोधते, आणि त्याची तुमच्या आधीच्या निकालांशी तुलना करते. फोनचा मोशन सेन्सर प्रत्येक कंपन तपासतो. अंदाजाने दिलेली उत्तरे ओळखण्यासाठी काही फेऱ्यांत कंपन नसते.</string>
+    <string name="about_not">हे काय करू शकत नाही</string>
+    <string name="about_not_text">हे आजाराचे निदान करत नाही. “स्थिर” निकाल म्हणजे सर्व ठीक आहे असे नाही: नसांच्या काही विकारांत कंपनाची जाणीव बदलत नाही. हा प्रोटोटाइप आहे, आणि त्याचे नियम रुग्णांवर तपासलेले नाहीत.</string>
+    <string name="about_safe">सुरक्षित राहा</string>
+    <string name="about_safe_text">प्रत्येक तपासणी बसून करा, आणि फोनवर कधीही उभे राहू नका. जखम असलेल्या त्वचेवर तपासणी करू नका. पायाला जखम असेल, किंवा पाय लाल, गरम किंवा सुजलेला असेल, तर लगेच डॉक्टरांना दाखवा.</string>
+    <string name="about_data">तुमचा डेटा</string>
+    <string name="about_data_text">तुम्ही पाठवले नाहीत, तर निकाल याच फोनमध्ये राहतात. ॲपला इंटरनेट वापरता येत नाही, आणि कोणताही आवाज रेकॉर्ड होत नाही.</string>
+</resources>
