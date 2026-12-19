@@ -95,6 +95,18 @@ class SignalTest {
 
     @Test
     fun noReadingsMeansNoCheck() {
-        assertNull(checkRound(Samples(LongArray(0), FloatArray(0), FloatArray(0), FloatArray(0)), start, end, true, null))
+        val none = Samples(LongArray(0), FloatArray(0), FloatArray(0), FloatArray(0))
+        assertNull(checkRound(none, start, end, true, null))
+        assertNull(restingZ(none))
+    }
+
+    @Test
+    fun knowsWhichWayUpARestingPhoneLies() {
+        assertEquals(9.8, restingZ(recording { 0.0 })!!, 0.1)
+    }
+
+    @Test
+    fun aPhoneInTheHandIsNotResting() {
+        assertNull(restingZ(recording { t -> 0.6 * sin(2 * PI * 3 * t) }))
     }
 }

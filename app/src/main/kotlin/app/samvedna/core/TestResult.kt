@@ -3,7 +3,7 @@ package app.samvedna.core
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-enum class Site { RIGHT_FINGER, LEFT_FINGER, RIGHT_FOOT, LEFT_FOOT }
+enum class Site(val isFoot: Boolean) { RIGHT_FINGER(false), LEFT_FINGER(false), RIGHT_FOOT(true), LEFT_FOOT(true) }
 
 enum class QualityIssue { GUESSING, UNCERTAIN, MOVEMENT }
 

@@ -58,6 +58,16 @@ fun checkRound(
     return SignalCheck(verdict, vibration, noise, shift, frequencyHz)
 }
 
+/**
+ * The pull of gravity through the screen: about +9.8 m/s² when the phone lies on its back and -9.8 when it lies on its
+ * screen. Returns null while the phone is moving, or when there are too few readings.
+ */
+fun restingZ(samples: Samples): Double? {
+    if (samples.timesNs.size < MIN_READINGS) return null
+    val excerpt = Excerpt(samples, samples.timesNs.indices)
+    return if (excerpt.sway < 0.3) excerpt.means[2] else null
+}
+
 private const val MS = 1_000_000L
 private const val MIN_READINGS = 10
 
