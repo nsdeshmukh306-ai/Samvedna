@@ -69,7 +69,7 @@
     <string name="stage_calibrating">Keep still. The phone is measuring its own vibration.</string>
     <string name="stage_cannot_measure">I could not measure the vibration. Please look at the screen.</string>
     <string name="stage_practice_tap">Practice. When you feel a buzz, tap the blue button.</string>
-    <string name="stage_practice_voice">Practice. When you feel a buzz, say haan.</string>
+    <string name="stage_practice_voice">Practice. When you feel a buzz, say haan as soon as it stops.</string>
     <string name="stage_practice_remote">Practice. When you feel a buzz, press your button.</string>
     <string name="stage_practice_again">Let us try once more. If you feel nothing, just wait.</string>
     <string name="stage_rounds">The test starts now. The buzz gets weaker, and sometimes there is none. Answer only when you feel it.</string>
@@ -155,7 +155,7 @@
     <string name="measure">Measure</string>
     <string name="measuring">Measuring. Do not touch the phone.</string>
     <string name="phone_ok">This phone can run the test.</string>
-    <string name="phone_unseen">The motion sensor could not see the motor. Try a firmer surface.</string>
+    <string name="phone_unseen">The motion sensor could not see the motor. Try a firmer surface, and check that vibration is switched on in the phone\'s settings.</string>
     <string name="phone_strength">Strength control</string>
     <string name="phone_frequency">Motor frequency</string>
     <string name="phone_sensor">Motion sensor</string>

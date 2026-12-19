@@ -66,7 +66,7 @@
     <string name="stage_calibrating">हिलें नहीं। फ़ोन अपना कंपन नाप रहा है।</string>
     <string name="stage_cannot_measure">कंपन नापा नहीं जा सका। कृपया स्क्रीन देखें।</string>
     <string name="stage_practice_tap">पहले अभ्यास करें। कंपन महसूस होते ही नीला बटन दबाएँ।</string>
-    <string name="stage_practice_voice">पहले अभ्यास करें। कंपन महसूस होते ही हाँ बोलें।</string>
+    <string name="stage_practice_voice">पहले अभ्यास करें। कंपन महसूस हो, तो उसके रुकते ही हाँ बोलें।</string>
     <string name="stage_practice_remote">पहले अभ्यास करें। कंपन महसूस होते ही अपना बटन दबाएँ।</string>
     <string name="stage_practice_again">एक बार फिर करते हैं। कुछ महसूस न हो, तो बस रुकें।</string>
     <string name="stage_rounds">अब जाँच शुरू होती है। कंपन कम होता जाएगा, और कभी-कभी होगा ही नहीं। महसूस हो, तभी जवाब दें।</string>
@@ -152,7 +152,7 @@
     <string name="measure">नापें</string>
     <string name="measuring">नाप रहा है। फ़ोन को न छुएँ।</string>
     <string name="phone_ok">इस फ़ोन पर जाँच हो सकती है।</string>
-    <string name="phone_unseen">मोशन सेंसर मोटर का कंपन नहीं पकड़ सका। ज़्यादा सख़्त सतह पर रखकर देखें।</string>
+    <string name="phone_unseen">मोशन सेंसर मोटर का कंपन नहीं पकड़ सका। ज़्यादा सख़्त सतह पर रखकर देखें, और देख लें कि फ़ोन की सेटिंग में कंपन (वाइब्रेशन) चालू है।</string>
     <string name="phone_strength">कंपन कम-ज़्यादा करना</string>
     <string name="phone_frequency">मोटर की आवृत्ति</string>
     <string name="phone_sensor">मोशन सेंसर</string>

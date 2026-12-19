@@ -189,11 +189,21 @@ fun ListenButton(text: String) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var guide by remember { mutableStateOf<Guide?>(null) }
+    var noVoice by remember { mutableStateOf(false) }
     DisposableEffect(Unit) { onDispose { guide?.close() } }
     TextButton(
         onClick = {
             val speaker = guide ?: Guide(context).also { guide = it }
-            scope.launch { speaker.say(text) }
+            scope.launch {
+                noVoice = !speaker.canSpeak()
+                if (noVoice) {
+                    // The next tap looks again, because a voice may have been added.
+                    speaker.close()
+                    guide = null
+                } else {
+                    speaker.say(text)
+                }
+            }
         },
         Modifier.heightIn(min = 52.dp),
     ) {
@@ -202,6 +212,7 @@ fun ListenButton(text: String) {
         }
         Text(stringResource(R.string.listen), color = Palette.Blue, style = MaterialTheme.typography.labelLarge)
     }
+    if (noVoice) NoVoiceWarning()
 }
 
 /** The left end of the scale: 50 dB below the strongest buzz, weaker than any phone motor can play steadily. */

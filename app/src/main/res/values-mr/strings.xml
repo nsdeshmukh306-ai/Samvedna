@@ -66,7 +66,7 @@
     <string name="stage_calibrating">हलू नका. फोन स्वतःचे कंपन मोजत आहे.</string>
     <string name="stage_cannot_measure">कंपन मोजता आले नाही. कृपया स्क्रीन पाहा.</string>
     <string name="stage_practice_tap">आधी सराव करूया. कंपन जाणवताच निळे बटण दाबा.</string>
-    <string name="stage_practice_voice">आधी सराव करूया. कंपन जाणवताच हो म्हणा.</string>
+    <string name="stage_practice_voice">आधी सराव करूया. कंपन जाणवले, तर ते थांबताच हो म्हणा.</string>
     <string name="stage_practice_remote">आधी सराव करूया. कंपन जाणवताच तुमचे बटण दाबा.</string>
     <string name="stage_practice_again">पुन्हा एकदा करूया. काहीच जाणवले नाही, तर फक्त थांबा.</string>
     <string name="stage_rounds">आता तपासणी सुरू होत आहे. कंपन कमी होत जाईल, आणि काही वेळा नसेलच. जाणवले, तरच उत्तर द्या.</string>
@@ -152,7 +152,7 @@
     <string name="measure">मोजा</string>
     <string name="measuring">मोजत आहे. फोनला हात लावू नका.</string>
     <string name="phone_ok">या फोनवर तपासणी होऊ शकते.</string>
-    <string name="phone_unseen">मोशन सेन्सरला मोटरचे कंपन जाणवले नाही. अधिक टणक पृष्ठभागावर ठेवून पाहा.</string>
+    <string name="phone_unseen">मोशन सेन्सरला मोटरचे कंपन जाणवले नाही. अधिक टणक पृष्ठभागावर ठेवून पाहा, आणि फोनच्या सेटिंगमध्ये कंपन (व्हायब्रेशन) चालू आहे का, ते पाहा.</string>
     <string name="phone_strength">कंपन कमी-जास्त करणे</string>
     <string name="phone_frequency">मोटरची वारंवारता</string>
     <string name="phone_sensor">मोशन सेन्सर</string>

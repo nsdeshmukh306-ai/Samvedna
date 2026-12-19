@@ -2,8 +2,6 @@
 
 > This is the plan as it was written before the build. Some names and rules changed along the way. [design.md](design.md) describes what was built.
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A native Android app that finds the weakest vibration a person can feel, checks every pulse with the phone's own motion sensor, and gives one clear next step, offline.
 
 **Architecture:** Pure Kotlin logic (`core/`) decides every round, checks the sensor data and judges the result, so all of it runs in ordinary unit tests. Thin device classes (`device/`) play pulses, read the motion sensor, listen for a voice and speak. Compose screens (`ui/`) show one step at a time.

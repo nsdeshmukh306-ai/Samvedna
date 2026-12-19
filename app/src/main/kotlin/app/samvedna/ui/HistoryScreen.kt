@@ -23,18 +23,19 @@ import app.samvedna.core.TestResult
 import app.samvedna.core.startingPoint
 import app.samvedna.core.usualDb
 
-/** The past results of one person at one place, and how they changed. */
+/** The past results of one person at one place, and how they changed. It opens at the person and place of [from]. */
 @Composable
 fun HistoryScreen(
     results: List<TestResult>,
+    from: TestResult,
     onBack: () -> Unit,
     onResult: (TestResult) -> Unit,
     onShare: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val resources = LocalResources.current
-    var person by remember { mutableStateOf(results.lastOrNull()?.person) }
-    var site by remember { mutableStateOf(results.lastOrNull()?.site) }
+    var person by remember { mutableStateOf(from.person) }
+    var site by remember { mutableStateOf(from.site) }
     var deleting by remember { mutableStateOf(false) }
 
     Page(stringResource(R.string.past_results), onBack) {

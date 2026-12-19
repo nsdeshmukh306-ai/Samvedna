@@ -113,7 +113,7 @@ fun ResultRepeat() = SamvednaTheme { ResultScreen(guessing, guessed, steady, {})
 @Preview(device = LONG)
 @Composable
 fun History() = SamvednaTheme {
-    HistoryScreen(listOf(result(-5, -21.0, Site.LEFT_FOOT, "P1")) + above.copy(timeMs = 0) + rising, {}, {}, {}) {}
+    HistoryScreen(listOf(result(-5, -21.0, Site.LEFT_FOOT, "P1")) + above.copy(timeMs = 0) + rising, rising.last(), {}, {}, {}) {}
 }
 
 @Preview(device = "spec:width=400dp,height=1200dp,dpi=400")

@@ -10,7 +10,7 @@ It finds the weakest vibration a person can feel, checks with the motion sensor 
 |---|---|---|---|---|
 | ![Home screen in Hindi](docs/images/home-hindi.png) | ![How to place the phone and finger](docs/images/get-ready.png) | ![The circle for the tested finger and the answer button](docs/images/testing.png) | ![A result that advises a check](docs/images/result.png) | ![The trend over several tests](docs/images/history.png) |
 
-*The results in these pictures are made up.*
+*These are screens of the app on a virtual Android 16 phone. A robot gave the answers.*
 
 ## Try it
 
@@ -22,6 +22,8 @@ You need a phone with Android 8.0 or later that can control how strongly it vibr
 4. Rest that fingertip on the circle. With the other hand, press the blue button each time you feel a buzz.
 
 After two good tests of the same finger, the next one is compared with them.
+
+For a foot, choose first how you will answer: by voice, or with the button of wired earphones or a camera remote. The voice then guides you, because the phone lies face down under the foot. If your phone has no Hindi or Marathi voice stored, the app says so, with a button that opens the list of voices to add.
 
 ## How a test works
 
@@ -46,10 +48,10 @@ The reasons behind these choices are in [docs/design.md](docs/design.md).
 
 | | Status |
 |---|---|
-| Test logic | 73 unit tests pass. In 3,000 simulated tests with known limits, the median error was −0.2 to +0.9 dB, and 90% of errors were within 1.5 to 4.2 dB, depending on the case. These are simulated people, not real ones |
-| Virtual phone | Finger tests ran from start to finish on Android 16. A robot that felt pulses from 10% of full strength was measured at 9.6%, and one that felt them from 11% was measured at 11%. The virtual motion sensor cannot see the motor, so this did not test the signal check. Foot and voice tests have not been run there yet |
+| Test logic | 79 unit tests pass. In 3,000 simulated tests with known limits, the median error was −0.2 to +0.5 dB, and 90% of errors were within 1.2 to 4.3 dB, depending on the case. These are simulated people, not real ones |
+| Virtual phone | Whole finger and foot tests ran on Android 16, with a robot that answers only above a known strength. Its real limit and the app's result, in % of full strength: finger 10 and 9.6, 11 and 11, 15 and 15, 35 and 32; foot 20 and 21. Every kind of result came up as it should, and a robot that answers everything got "Repeat". The virtual motion sensor cannot see the motor, and nobody spoke to the virtual microphone, so this did not test the signal check or voice answers |
 | Real phones | Not tested yet |
-| 80 Hz setting | Written for Android 16 or later. Not tested on a phone that supports it |
+| 80 Hz setting | The virtual phone plays it, and a robot with a limit of 10% was measured at 9.6%. Not tested on a real motor |
 | People with diabetes | Not tested. That needs ethics approval and clinical supervision |
 
 Known limits:
@@ -64,7 +66,7 @@ Known limits:
 
 - Test sitting down, and never stand on the phone.
 - Do not test on a wound or on broken skin.
-- The app has no internet permission. Results stay on the phone until the person shares or deletes them.
+- The app has no internet permission, and the spoken guide uses only voices that are stored on the phone. Results stay on the phone until the person shares or deletes them. Android does not back them up or copy them to a new phone.
 - The microphone is used only when the person chooses voice answers. No sound is stored.
 
 ## Build it

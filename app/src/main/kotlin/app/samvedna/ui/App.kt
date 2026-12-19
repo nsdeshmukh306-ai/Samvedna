@@ -26,7 +26,7 @@ private sealed interface Screen {
     class Preparing(val person: String) : Screen
     class Testing(val setup: Setup) : Screen
     class Showing(val result: TestResult, val rounds: List<Round>, val back: Screen) : Screen
-    data object History : Screen
+    class History(val from: TestResult) : Screen
     data object PhoneCheck : Screen
     data object About : Screen
 }
@@ -47,7 +47,7 @@ fun App(onAnswerKey: (((Long) -> Unit)?) -> Unit) {
             results,
             onStart = { screen = Screen.Preparing(ME) },
             onResult = { screen = Screen.Showing(it, emptyList(), Screen.Home) },
-            onHistory = { screen = Screen.History },
+            onHistory = { screen = Screen.History(results.last()) },
             onPhoneCheck = { screen = Screen.PhoneCheck },
             onAbout = { screen = Screen.About },
         )
@@ -67,13 +67,15 @@ fun App(onAnswerKey: (((Long) -> Unit)?) -> Unit) {
             earlier = results.takeWhile { it != open.result },
             onBack = goBack,
         ) { screen = Screen.Preparing(open.result.person) }
-        Screen.History -> HistoryScreen(
+        is Screen.History -> HistoryScreen(
             results,
+            open.from,
             onBack = goBack,
-            onResult = { screen = Screen.Showing(it, emptyList(), Screen.History) },
+            onResult = { screen = Screen.Showing(it, emptyList(), Screen.History(it)) },
             onShare = { share(context, store) },
             onDelete = {
                 store.clear()
+                sharedCopy(context).delete()
                 results = emptyList()
                 screen = Screen.Home
             },
@@ -83,9 +85,12 @@ fun App(onAnswerKey: (((Long) -> Unit)?) -> Unit) {
     }
 }
 
+/** What another app gets to read when the person shares the results. */
+private fun sharedCopy(context: Context) = File(context.cacheDir, "shared/samvedna-results.csv")
+
 /** Hands a copy of all results to the app that the person picks, such as mail or a spreadsheet. */
 private fun share(context: Context, store: HistoryStore) {
-    val copy = File(context.cacheDir, "shared/samvedna-results.csv").also { it.parentFile?.mkdirs() }
+    val copy = sharedCopy(context).also { it.parentFile?.mkdirs() }
     store.copyForSpreadsheet(copy)
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/csv")

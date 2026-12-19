@@ -1,9 +1,13 @@
 package app.samvedna.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
+import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
@@ -29,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,12 +43,15 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import app.samvedna.R
 import app.samvedna.core.Site
 import app.samvedna.device.Guide
 import app.samvedna.device.Motor
 import app.samvedna.run.Setup
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Three short steps before a test: what to test, two safety questions, and how to sit and answer. */
 @Composable
@@ -253,10 +261,17 @@ private fun GuideWarnings() {
     val context = LocalContext.current
     var muted by remember { mutableStateOf(false) }
     var speaks by remember { mutableStateOf(true) }
-    LaunchedEffect(Unit) {
-        val guide = Guide(context)
-        speaks = guide.canSpeak()
-        guide.close()
+    val scope = rememberCoroutineScope()
+    // Also on the way back from the settings, where a voice may have been added.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        scope.launch {
+            val guide = Guide(context)
+            try {
+                speaks = guide.canSpeak()
+            } finally {
+                guide.close()
+            }
+        }
     }
     LaunchedEffect(Unit) {
         val audio = context.getSystemService(AudioManager::class.java)
@@ -266,12 +281,27 @@ private fun GuideWarnings() {
         }
     }
     if (!speaks) {
-        Warning(stringResource(R.string.no_speech)) {
-            QuietButton(stringResource(R.string.open_speech_settings)) {
-                context.startActivity(Intent("com.android.settings.TTS_SETTINGS"))
-            }
-        }
+        NoVoiceWarning()
     } else if (muted) {
         Warning(stringResource(R.string.sound_off))
+    }
+}
+
+@Composable
+fun NoVoiceWarning() {
+    val context = LocalContext.current
+    Warning(stringResource(R.string.no_speech)) {
+        QuietButton(stringResource(R.string.open_speech_settings)) { openVoiceSettings(context) }
+    }
+}
+
+/** Opens the list of voices to add. Not every phone has that page, so it goes to the nearest one there is. */
+private fun openVoiceSettings(context: Context) {
+    for (page in listOf(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, "com.android.settings.TTS_SETTINGS", Settings.ACTION_SETTINGS)) {
+        try {
+            return context.startActivity(Intent(page))
+        } catch (_: ActivityNotFoundException) {
+            // On to the next one.
+        }
     }
 }

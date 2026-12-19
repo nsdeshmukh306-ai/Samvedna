@@ -52,7 +52,7 @@ Niraj gave the go-ahead for the native app on 19 December 2026.
 2. **Test, fingertip or foot.** The app picks each next strength. The person taps, or says "haan", when they feel it. 1 round in 3 is silent. The motion sensor records every pulse: a round where the phone moved, or where the pulse did not arrive, is repeated.
 3. **Result.** The threshold, how certain it is, a quality score, and one next step.
 4. **History.** Results stay on the phone. Each new result is compared with earlier ones for the same place on the body.
-5. **Languages and voice.** English, Hindi and Marathi, with spoken guidance. A spoken answer counts as any word said just after a pulse. Audio is never saved or sent.
+5. **Languages and voice.** English, Hindi and Marathi, with spoken guidance. The guide uses only voices that are stored on the phone: an online voice would send the words to a server, and would be silent without internet. A spoken answer counts as any word said just after a pulse. Audio is never saved or sent.
 
 If time allows: a PDF report to share.
 
@@ -69,7 +69,8 @@ These are the builder's calls. Any of them can change.
 - Silent rounds: one at a random position in every group of three. A simulation showed that one in five leaves only about three silent rounds in a test, too few to tell guessing from a slip. One in three gives about six.
 - Finger test: the phone lies on a folded cloth and the fingertip rests on a circle on the screen. The other hand presses a large button, so the answer never moves the tested finger. Lifting the finger repeats the round.
 - Foot test: the phone lies face down on a folded cloth and the bare foot rests on its back, so no foot presses on the glass. The test starts by itself when the phone lies still. The person answers by voice, or with the button of wired earphones or a camera remote. Bluetooth earphones do not work: Android sends their buttons to the media player, not to the app.
-- The person picks one way to answer. Before a voice test the app listens to one "haan" to learn how loud it is. If it hears nothing, it offers the button.
+- The person picks one way to answer. A foot test has no choice made in advance, because nobody can tap the screen under a foot.
+- The app waits for one spoken "haan", or in a foot test for one press of the button, before it starts. An answer that cannot reach the phone would otherwise look like lost feeling. If no "haan" arrives, the app offers the button. The guide asks for each spoken answer when the buzz stops, because during a buzz the microphone also hears the motor.
 - Each pulse comes after a random wait of 0.9 to 2.1 seconds, so answers cannot be timed. The screen and the voice guide look and sound the same whether or not a pulse plays.
 - The test stops when the app leaves the screen.
 
@@ -77,7 +78,7 @@ These are the builder's calls. Any of them can change.
 
 - The motion sensor runs at its fastest rate. Each round compares the pulse with the quiet moment just before it.
 - The size of a vibration is its strongest single tone above 20 Hz (windowed Fourier transform on the sensor's own timestamps). That sees weaker pulses than an overall average does, and it ignores taps and slow movement.
-- When pulses arrive weaker than they did at calibration, for example because a foot presses harder, the app raises the next strengths to match.
+- When pulses arrive weaker than they did at calibration, for example because a foot presses harder, the app raises the next strengths to match. It goes by the middle one of the last three differences, so that a single shake from outside changes nothing.
 - If the phone moved, the round is thrown out and repeated. If a stray vibration, such as a notification, lands in a silent round, that round is thrown out too.
 - The threshold is also reported in measured vibration (m/s²). That accounts for foot pressure and soft surfaces, which change how strongly the phone really shakes.
 
@@ -95,8 +96,10 @@ These are the builder's calls. Any of them can change.
 
 - One text file in the app's private storage. Phones that launched with Android 10 or later encrypt this storage.
 - No internet permission.
+- Android is told not to put the results in a backup or copy them to a new phone. Another phone has another motor, so old results would mislead there.
+- "Delete all results" also deletes the copy that was made for sharing.
 
 ## Still open
 
 - How the app behaves on a real phone. Everything so far was checked with unit tests, simulated people and an emulator.
-- The 80 Hz setting. It appears only on Android 16 or later, and only when the motor reports that it can play 80 Hz.
+- The 80 Hz setting on a real motor. It appears only on Android 16 or later, and only when the motor reports that it can play 80 Hz. So far only a virtual phone has played it.
