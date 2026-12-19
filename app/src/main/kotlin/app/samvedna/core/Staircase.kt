@@ -9,9 +9,10 @@ enum class Finish { RESOLVED, ABOVE_RANGE, BELOW_RANGE, ROUND_LIMIT, MOVEMENT }
 
 /**
  * Bayesian staircase. It holds a belief about the person's threshold, updates it after each answer,
- * and picks the next strength that is expected to teach it the most.
+ * and picks the next strength that is expected to teach it the most. Strengths are in decibels
+ * relative to the phone's strongest pulse.
  */
-class Staircase {
+class Staircase(private val steps: List<Step>) {
     private val thresholds = DoubleArray(145) { -60 + it * 0.5 }
     private var belief = DoubleArray(thresholds.size) { 1.0 / thresholds.size }
 
@@ -29,16 +30,17 @@ class Staircase {
 
     /** Chance that the person cannot feel even the strongest pulse. */
     val aboveRange: Double
-        get() = sumOver { i -> if (thresholds[i] > STRONGEST_DB) belief[i] else 0.0 }
+        get() = sumOver { i -> if (thresholds[i] > steps.last().db) belief[i] else 0.0 }
 
     /** Chance that the person can feel even the weakest pulse. */
     val belowRange: Double
-        get() = sumOver { i -> if (thresholds[i] < WEAKEST_DB) belief[i] else 0.0 }
+        get() = sumOver { i -> if (thresholds[i] < steps.first().db) belief[i] else 0.0 }
 
-    fun nextLevel(): Int = Strength.LEVELS.minBy { expectedEntropy(it) }
+    /** [offsetDb] is how much stronger or weaker than calibrated the pulses are arriving at the moment. */
+    fun nextStep(offsetDb: Double = 0.0): Step = steps.minBy { expectedEntropy(it.db + offsetDb) }
 
-    fun answer(level: Int, felt: Boolean) {
-        belief = updated(level, felt).second
+    fun answer(db: Double, felt: Boolean) {
+        belief = updated(db, felt).second
         realRounds++
     }
 
@@ -51,17 +53,16 @@ class Staircase {
         else -> null
     }
 
-    private fun expectedEntropy(level: Int): Double {
-        val (yesChance, afterYes) = updated(level, true)
-        val (noChance, afterNo) = updated(level, false)
+    private fun expectedEntropy(db: Double): Double {
+        val (yesChance, afterYes) = updated(db, true)
+        val (noChance, afterNo) = updated(db, false)
         return yesChance * entropy(afterYes) + noChance * entropy(afterNo)
     }
 
     /** The chance of this answer, and the belief after hearing it. */
-    private fun updated(level: Int, felt: Boolean): Pair<Double, DoubleArray> {
-        val db = Strength.toDb(level)
+    private fun updated(db: Double, felt: Boolean): Pair<Double, DoubleArray> {
         val joint = DoubleArray(belief.size) { i ->
-            val yes = yesChance(db, thresholds[i])
+            val yes = GUESS + (1 - GUESS - SLIP) / (1 + exp(-(db - thresholds[i]) / SLOPE_DB))
             belief[i] * if (felt) yes else 1 - yes
         }
         val chance = joint.sum()
@@ -76,15 +77,10 @@ class Staircase {
         return sum
     }
 
-    companion object {
-        private const val SLOPE_DB = 2.0
-        private const val GUESS = 0.10
-        private const val SLIP = 0.05
-        private val STRONGEST_DB = Strength.toDb(Strength.STRONGEST)
-        val WEAKEST_DB = Strength.toDb(1)
-
-        /** Chance of "I felt it" at strength [db] for someone whose threshold is [thresholdDb]. */
-        fun yesChance(db: Double, thresholdDb: Double): Double =
-            GUESS + (1 - GUESS - SLIP) / (1 + exp(-(db - thresholdDb) / SLOPE_DB))
+    private companion object {
+        // Assumed for everyone: how gradually feeling fades in, how often people guess, how often they slip.
+        const val SLOPE_DB = 2.0
+        const val GUESS = 0.10
+        const val SLIP = 0.05
     }
 }

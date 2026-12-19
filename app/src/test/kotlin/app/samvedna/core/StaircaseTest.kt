@@ -7,16 +7,18 @@ import org.junit.Test
 import kotlin.random.Random
 
 class StaircaseTest {
+    private val steps = Response.assumed().steps
+
     private fun runWith(answer: () -> Boolean): Staircase {
-        val staircase = Staircase()
+        val staircase = Staircase(steps)
         var guard = 0
-        while (staircase.finish() == null && guard++ < 100) staircase.answer(staircase.nextLevel(), answer())
+        while (staircase.finish() == null && guard++ < 100) staircase.answer(staircase.nextStep().db, answer())
         return staircase
     }
 
     @Test
     fun startsWithNoOpinion() {
-        val staircase = Staircase()
+        val staircase = Staircase(steps)
         assertEquals(-24.0, staircase.estimateDb, 0.1)
         assertTrue("spread ${staircase.spreadDb}", staircase.spreadDb > 20)
         assertNull(staircase.finish())
@@ -24,8 +26,8 @@ class StaircaseTest {
 
     @Test
     fun feltPulseLowersTheEstimateAndMissedPulseRaisesIt() {
-        val felt = Staircase().apply { answer(level = 40, felt = true) }
-        val missed = Staircase().apply { answer(level = 40, felt = false) }
+        val felt = Staircase(steps).apply { answer(db = -16.0, felt = true) }
+        val missed = Staircase(steps).apply { answer(db = -16.0, felt = false) }
         assertTrue("felt ${felt.estimateDb}", felt.estimateDb < -25)
         assertTrue("missed ${missed.estimateDb}", missed.estimateDb > -23)
     }
