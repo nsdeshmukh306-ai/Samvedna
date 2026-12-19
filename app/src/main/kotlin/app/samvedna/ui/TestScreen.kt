@@ -141,12 +141,16 @@ fun TestContent(
                 textAlign = TextAlign.Center,
             )
             when (stage) {
-                Stage.CANNOT_HEAR -> Decision(R.string.hint_hear, R.string.use_button, onDecide)
+                Stage.NO_ANSWER -> if (byVoice) {
+                    Decision(R.string.hint_hear, R.string.use_button, onDecide)
+                } else {
+                    Decision(R.string.hint_button, goOn = null, onDecide)
+                }
                 Stage.CANNOT_MEASURE -> Decision(R.string.hint_measure, R.string.without_measuring, onDecide)
                 else -> if (site.isFoot) FootPicture()
             }
         }
-        val deciding = stage == Stage.CANNOT_HEAR || stage == Stage.CANNOT_MEASURE
+        val deciding = stage == Stage.NO_ANSWER || stage == Stage.CANNOT_MEASURE
         if (!site.isFoot && !deciding) {
             FingerSpot(onFinger)
             if (byVoice) VoiceReminder() else AnswerButton(onAnswer)
@@ -155,10 +159,10 @@ fun TestContent(
 }
 
 @Composable
-private fun Decision(hint: Int, goOn: Int, onDecide: (Boolean) -> Unit) {
+private fun Decision(hint: Int, goOn: Int?, onDecide: (Boolean) -> Unit) {
     Note(stringResource(hint), Modifier.fillMaxWidth())
     BigButton(stringResource(R.string.try_again)) { onDecide(true) }
-    QuietButton(stringResource(goOn)) { onDecide(false) }
+    if (goOn != null) QuietButton(stringResource(goOn)) { onDecide(false) }
 }
 
 /** Where the tested finger rests for the whole test. */

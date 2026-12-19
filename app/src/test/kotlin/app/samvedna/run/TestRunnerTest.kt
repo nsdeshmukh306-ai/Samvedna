@@ -6,6 +6,7 @@ import app.samvedna.core.Samples
 import app.samvedna.core.Site
 import app.samvedna.core.TestResult
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -34,6 +35,7 @@ class TestRunnerTest {
         private val onPulse: PretendPhone.(vibration: Double) -> Unit,
     ) : Phone {
         lateinit var runner: TestRunner
+        var buttonWorks = true
         val stages = mutableListOf<Stage>()
         private val pulses = mutableListOf<Pair<Long, Int>>()
         private val noise = java.util.Random(1)
@@ -57,6 +59,7 @@ class TestRunnerTest {
 
         override suspend fun say(stage: Stage) {
             stages += stage
+            if (stage == Stage.ANSWER_CHECK && buttonWorks) answerAfter(4_000)
             delay(3_000)
         }
 
@@ -162,10 +165,25 @@ class TestRunnerTest {
     fun aVoiceThatIsNotHeardCanBeReplacedByAButton() = runTest {
         val phone = phone(site = Site.RIGHT_FOOT, byVoice = true, hearsVoice = false) { if (it >= 0.5) answerAfter(300) }
         launch {
-            phone.runner.stage.first { it == Stage.CANNOT_HEAR }
+            phone.runner.stage.first { it == Stage.NO_ANSWER }
             phone.runner.decide(tryAgain = false)
         }
         assertTrue("answers during the buzz count again", phone.run().inRange)
+    }
+
+    @Test
+    fun aFootTestWaitsForAButtonThatReachesThePhone() = runTest {
+        // Bluetooth earphones, say. Someone who feels every buzz would be told that they feel none.
+        val phone = phone(site = Site.RIGHT_FOOT) { if (it >= 0.5) answerAfter(300) }
+        phone.buttonWorks = false
+        val test = async { phone.run() }
+        phone.runner.stage.first { it == Stage.NO_ANSWER }
+        delay(60_000)
+        assertFalse(Stage.CALIBRATING in phone.stages)
+
+        phone.buttonWorks = true
+        phone.runner.decide(tryAgain = true)
+        assertTrue(test.await().inRange)
     }
 
     @Test

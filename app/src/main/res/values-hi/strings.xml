@@ -61,6 +61,8 @@
     <string name="stage_rest_left_foot">ठीक है। अब अपना बायाँ नंगा पैर फ़ोन पर हल्के से रखें। फ़ोन पर कभी खड़े न हों।</string>
     <string name="stage_voice_check">अब ज़ोर से और साफ़ बोलें, हाँ।</string>
     <string name="stage_cannot_hear">मुझे आपकी आवाज़ सुनाई नहीं दी। कृपया स्क्रीन देखें।</string>
+    <string name="stage_button_check">अब अपना बटन एक बार दबाएँ।</string>
+    <string name="stage_no_button">बटन दबने का पता नहीं चला। कृपया स्क्रीन देखें।</string>
     <string name="stage_calibrating">हिलें नहीं। फ़ोन अपना कंपन नाप रहा है।</string>
     <string name="stage_cannot_measure">कंपन नापा नहीं जा सका। कृपया स्क्रीन देखें।</string>
     <string name="stage_practice_tap">पहले अभ्यास करें। कंपन महसूस होते ही नीला बटन दबाएँ।</string>
@@ -79,6 +81,7 @@
     <string name="use_button">बटन से जवाब दें</string>
     <string name="without_measuring">बिना नापे आगे बढ़ें</string>
     <string name="hint_hear">थोड़ा ज़ोर से बोलें, या शांत जगह पर जाएँ।</string>
+    <string name="hint_button">ब्लूटूथ ईयरफ़ोन यहाँ काम नहीं करते। तार वाले ईयरफ़ोन या कैमरा रिमोट इस्तेमाल करें। बोलकर जवाब देने के लिए, रोकें और फिर से शुरू करें।</string>
     <string name="hint_measure">फ़ोन को सख़्त सतह पर रखें और हिलें नहीं। देख लें कि फ़ोन की सेटिंग में कंपन (वाइब्रेशन) चालू है।</string>
 
     <!-- Result -->

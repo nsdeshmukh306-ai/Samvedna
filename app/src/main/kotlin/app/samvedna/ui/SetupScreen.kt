@@ -55,12 +55,12 @@ fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, o
     var site by remember { mutableStateOf(Site.RIGHT_FINGER) }
     var wound by remember { mutableStateOf<Boolean?>(null) }
     var symptoms by remember { mutableStateOf<Boolean?>(null) }
-    var byVoice by remember { mutableStateOf(false) }
+    var byVoice by remember { mutableStateOf<Boolean?>(false) }
     var microphoneDenied by remember { mutableStateOf(false) }
     var at80Hz by remember { mutableStateOf(false) }
 
     val askMicrophone = rememberLauncherForActivityResult(RequestPermission()) { allowed ->
-        byVoice = allowed
+        if (allowed) byVoice = true
         microphoneDenied = !allowed
     }
     val goBack: () -> Unit = { if (step == 0) onBack() else step-- }
@@ -70,6 +70,8 @@ fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, o
         0 -> WhereStep(people, person, { person = it }, motor.canSetStrength, goBack) { chosen ->
             site = chosen
             wound = null
+            // Nobody can tap the screen under a foot, so there the person has to choose.
+            byVoice = if (chosen.isFoot) null else false
             step = 1
         }
         1 -> QuestionsStep(wound, symptoms, { wound = it }, { symptoms = it }, goBack) { step = 2 }
@@ -93,7 +95,7 @@ fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, o
             on80Hz = { at80Hz = it },
             onBack = goBack,
         ) {
-            onBegin(Setup(person, site, symptoms == true, byVoice, frequencyHz = if (at80Hz) 80 else 0))
+            onBegin(Setup(person, site, symptoms == true, byVoice == true, frequencyHz = if (at80Hz) 80 else 0))
         }
     }
 }
@@ -185,7 +187,7 @@ private fun Question(text: String, answer: Boolean?, onAnswer: (Boolean) -> Unit
 fun ReadyStep(
     person: String,
     site: Site,
-    byVoice: Boolean,
+    byVoice: Boolean?,
     warnings: @Composable () -> Unit,
     onVoice: (Boolean) -> Unit,
     at80Hz: Boolean?,
@@ -223,7 +225,7 @@ fun ReadyStep(
         for (isVoice in if (site.isFoot) listOf(true, false) else listOf(false, true)) {
             Choice(if (isVoice) voice else button, byVoice == isVoice, Modifier.fillMaxWidth()) { onVoice(isVoice) }
         }
-        if (byVoice) Note(stringResource(R.string.voice_note))
+        if (byVoice == true) Note(stringResource(R.string.voice_note))
         if (at80Hz != null) {
             Title(stringResource(R.string.frequency_title))
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
@@ -233,7 +235,7 @@ fun ReadyStep(
             }
         }
         warnings()
-        BigButton(stringResource(R.string.begin), onClick = onBegin)
+        BigButton(stringResource(R.string.begin), enabled = byVoice != null, onClick = onBegin)
     }
 }
 

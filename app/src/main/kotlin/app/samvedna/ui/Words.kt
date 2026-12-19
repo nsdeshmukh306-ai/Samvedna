@@ -39,8 +39,8 @@ fun stageWords(stage: Stage, site: Site, byVoice: Boolean): Int = when (stage) {
         else -> R.string.stage_place_foot
     }
     Stage.RESTING_FOOT -> if (site == Site.RIGHT_FOOT) R.string.stage_rest_right_foot else R.string.stage_rest_left_foot
-    Stage.VOICE_CHECK -> R.string.stage_voice_check
-    Stage.CANNOT_HEAR -> R.string.stage_cannot_hear
+    Stage.ANSWER_CHECK -> if (byVoice) R.string.stage_voice_check else R.string.stage_button_check
+    Stage.NO_ANSWER -> if (byVoice) R.string.stage_cannot_hear else R.string.stage_no_button
     Stage.CALIBRATING -> R.string.stage_calibrating
     Stage.CANNOT_MEASURE -> R.string.stage_cannot_measure
     Stage.PRACTICE -> when {

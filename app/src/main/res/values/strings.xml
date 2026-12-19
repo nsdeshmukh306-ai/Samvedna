@@ -64,6 +64,8 @@
     <string name="stage_rest_left_foot">Good. Now rest your bare left foot on the phone, lightly. Never stand on it.</string>
     <string name="stage_voice_check">Now say haan, loud and clear.</string>
     <string name="stage_cannot_hear">I could not hear you. Please look at the screen.</string>
+    <string name="stage_button_check">Now press your button once.</string>
+    <string name="stage_no_button">I did not notice a button press. Please look at the screen.</string>
     <string name="stage_calibrating">Keep still. The phone is measuring its own vibration.</string>
     <string name="stage_cannot_measure">I could not measure the vibration. Please look at the screen.</string>
     <string name="stage_practice_tap">Practice. When you feel a buzz, tap the blue button.</string>
@@ -82,6 +84,7 @@
     <string name="use_button">Answer with a button</string>
     <string name="without_measuring">Continue without measuring</string>
     <string name="hint_hear">Speak louder, or move to a quieter place.</string>
+    <string name="hint_button">Bluetooth earphones do not work here. Use wired earphones or a camera remote. To answer by voice, stop and start again.</string>
     <string name="hint_measure">Use a firm surface and keep still. Check that vibration is switched on in the phone\'s settings.</string>
 
     <!-- Result -->

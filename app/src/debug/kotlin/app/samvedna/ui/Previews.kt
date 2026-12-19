@@ -71,7 +71,7 @@ fun TestingFinger() = SamvednaTheme { TestContent(Stage.ROUNDS, 0.35f, Site.RIGH
 
 @Preview(device = PHONE)
 @Composable
-fun TestingVoice() = SamvednaTheme { TestContent(Stage.VOICE_CHECK, 0f, Site.LEFT_FINGER, true, {}, {}, {}) {} }
+fun TestingVoice() = SamvednaTheme { TestContent(Stage.ANSWER_CHECK, 0f, Site.LEFT_FINGER, true, {}, {}, {}) {} }
 
 @Preview(device = PHONE)
 @Composable

@@ -22,7 +22,7 @@ import kotlin.random.Random
 
 /** What the test is doing. Each stage has its own words on the screen and its own spoken guidance. */
 enum class Stage {
-    PLACING, RESTING_FOOT, VOICE_CHECK, CANNOT_HEAR, CALIBRATING, CANNOT_MEASURE, PRACTICE, PRACTICE_AGAIN, ROUNDS, KEEP_STILL, FINISHED
+    PLACING, RESTING_FOOT, ANSWER_CHECK, NO_ANSWER, CALIBRATING, CANNOT_MEASURE, PRACTICE, PRACTICE_AGAIN, ROUNDS, KEEP_STILL, FINISHED
 }
 
 /** What a test needs from the phone it runs on. Times are in nanoseconds since the phone was switched on. */
@@ -105,14 +105,14 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         if (!onScreen) fingerLifted = true
     }
 
-    /** The person's choice at [Stage.CANNOT_HEAR] and [Stage.CANNOT_MEASURE]: try again, or go on without. */
+    /** The person's choice at [Stage.NO_ANSWER] and [Stage.CANNOT_MEASURE]: try again, or go on without. */
     fun decide(tryAgain: Boolean) {
         decisions.trySend(tryAgain)
     }
 
     suspend fun run(clockMs: () -> Long): TestResult {
         putInPlace()
-        if (byVoice) checkVoice()
+        checkAnswer()
         val startNs = phone.nowNs()
         val response = calibrate()
         practise()
@@ -156,14 +156,21 @@ class TestRunner(private val phone: Phone, private val setup: Setup, private val
         return if (setup.site.isFoot) z < -8 else z > 8 && fingerOnScreen
     }
 
-    private suspend fun checkVoice() {
-        while (byVoice) {
+    /**
+     * A voice or a button that does not reach the phone would look like lost feeling, so the person tries it first.
+     * The button on the screen needs no check.
+     */
+    private suspend fun checkAnswer() {
+        while (byVoice || setup.site.isFoot) {
             repeat(2) {
-                enter(Stage.VOICE_CHECK)
-                if (phone.hearsVoice()) return
+                while (answers.tryReceive().isSuccess) Unit // Only a press from now on counts.
+                enter(Stage.ANSWER_CHECK)
+                val arrived = if (byVoice) phone.hearsVoice() else withTimeoutOrNull(6_000) { answers.receive() } != null
+                if (arrived) return
             }
-            enter(Stage.CANNOT_HEAR)
-            byVoice = decisions.receive()
+            enter(Stage.NO_ANSWER)
+            val tryAgain = decisions.receive()
+            if (!tryAgain) byVoice = false
             putInPlace()
         }
     }

@@ -61,6 +61,8 @@
     <string name="stage_rest_left_foot">छान. आता तुमचे डावे अनवाणी पाऊल फोनवर हलकेच ठेवा. फोनवर कधीही उभे राहू नका.</string>
     <string name="stage_voice_check">आता मोठ्याने आणि स्पष्ट म्हणा, हो.</string>
     <string name="stage_cannot_hear">मला तुमचा आवाज ऐकू आला नाही. कृपया स्क्रीन पाहा.</string>
+    <string name="stage_button_check">आता तुमचे बटण एकदा दाबा.</string>
+    <string name="stage_no_button">बटण दाबल्याचे कळले नाही. कृपया स्क्रीन पाहा.</string>
     <string name="stage_calibrating">हलू नका. फोन स्वतःचे कंपन मोजत आहे.</string>
     <string name="stage_cannot_measure">कंपन मोजता आले नाही. कृपया स्क्रीन पाहा.</string>
     <string name="stage_practice_tap">आधी सराव करूया. कंपन जाणवताच निळे बटण दाबा.</string>
@@ -79,6 +81,7 @@
     <string name="use_button">बटणाने उत्तर द्या</string>
     <string name="without_measuring">न मोजता पुढे जा</string>
     <string name="hint_hear">थोडे मोठ्याने बोला, किंवा शांत जागी जा.</string>
+    <string name="hint_button">ब्लूटूथ इयरफोन येथे चालत नाहीत. वायरचे इयरफोन किंवा कॅमेरा रिमोट वापरा. आवाजाने उत्तर द्यायचे असेल, तर थांबवा आणि पुन्हा सुरू करा.</string>
     <string name="hint_measure">फोन टणक पृष्ठभागावर ठेवा आणि हलू नका. फोनच्या सेटिंगमध्ये कंपन (व्हायब्रेशन) चालू आहे का, ते पाहा.</string>
 
     <!-- Result -->
