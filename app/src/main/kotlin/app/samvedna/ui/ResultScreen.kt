@@ -256,9 +256,9 @@ private fun Measurements(result: TestResult) {
     }
 }
 
-/** Reads [text] aloud for people who prefer listening to reading. */
+/** Reads [text] aloud for people who prefer listening to reading. A screen that already says when there is no voice turns off [warns]. */
 @Composable
-fun ListenButton(text: String) {
+fun ListenButton(text: String, warns: Boolean = true) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var guide by remember { mutableStateOf<Guide?>(null) }
@@ -286,7 +286,7 @@ fun ListenButton(text: String) {
         Icon(painterResource(R.drawable.ic_sound), contentDescription = null, Modifier.size(28.dp))
         Text(stringResource(R.string.listen), Modifier.padding(start = 10.dp), style = MaterialTheme.typography.titleMedium)
     }
-    if (noVoice) NoVoiceWarning()
+    if (noVoice && warns) NoVoiceWarning()
 }
 
 /** The left end of the scale: 50 dB below the strongest buzz, weaker than any phone motor can play steadily. */

@@ -260,7 +260,26 @@ fun ReadyStep(
     } else {
         listOf(R.string.ready_finger_1, R.string.ready_finger_2, R.string.ready_finger_3)
     }.map { stringResource(it) }
-    Page(stringResource(R.string.ready_title), onBack, button = { BigButton(stringResource(R.string.begin), onClick = onBegin) }) {
+    Page(
+        stringResource(R.string.ready_title),
+        onBack,
+        button = {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                // It stands at the button, so that nobody starts a foot test without seeing it.
+                if (site.isFoot) {
+                    Text(
+                        stringResource(R.string.never_stand),
+                        Modifier.fillMaxWidth(),
+                        color = Palette.Coral,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                BigButton(stringResource(R.string.begin), onClick = onBegin)
+            }
+        },
+        action = { ListenButton(steps.joinToString(" "), warns = false) },
+    ) {
         Note("${stringResource(siteName(site))}, ${personName(person, LocalResources.current)}")
         warnings()
         if (site.isFoot) FootPicture() else FingerPicture(left = site == Site.LEFT_FINGER)
@@ -275,8 +294,6 @@ fun ReadyStep(
                 Text(text, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.bodyLarge)
             }
         }
-        if (site.isFoot) Warning(stringResource(R.string.never_stand))
-        ListenButton(steps.joinToString(" "))
         if (at80Hz != null) {
             Title(stringResource(R.string.frequency_title))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

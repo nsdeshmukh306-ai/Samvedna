@@ -87,6 +87,8 @@ The APK is written to `app/build/outputs/apk/release/app-release.apk`. It is sig
 | `device` | Motor, motion sensor, microphone and voice guide |
 | `ui` | The screens, in Jetpack Compose |
 
+The app uses two typefaces by Ek Type: Gotu and Anek Devanagari. Both are free under the SIL Open Font License, and the texts of the licences are in [licenses](licenses). The Anek files are changed: they leave less room below the letters, so that words sit in the middle of a button.
+
 ## Evidence behind the idea
 
 Other teams have tested vibration sense with phones. These are their results, measured on iPhones:

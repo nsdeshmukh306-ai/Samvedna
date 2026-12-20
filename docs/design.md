@@ -92,6 +92,13 @@ These are the builder's calls. Any of them can change.
 - Every result carries a name or code, so two people who share a phone are never compared with each other.
 - These cut-offs are prototype rules. They have not been clinically validated.
 
+**Screens**
+
+- Before a test, each screen asks for one thing, and the main button always stands at the bottom. In a foot test, "Stay seated. Never stand on the phone." stands at that button, so nobody starts without seeing it.
+- During a test the screen is dark. It shows one line of text, the circle for the finger and the answer button.
+- A result shows a sign, one word and the next step on a coloured top. The chart of all rounds and the measurements are folded under "Details", because most people need only the next step.
+- The typefaces, Gotu and Anek Devanagari, have Latin and Devanagari letters, so all three languages look alike on every phone.
+
 **Storage and privacy**
 
 - One text file in the app's private storage. Phones that launched with Android 10 or later encrypt this storage.

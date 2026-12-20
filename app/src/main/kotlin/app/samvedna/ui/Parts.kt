@@ -51,19 +51,23 @@ val Edge = 24.dp
 
 /**
  * A screen with a back arrow, a title and at most one main [button], which always stays in the same place at the bottom.
- * The rest scrolls, because many people set large text on their phone.
+ * A smaller [action] can stand opposite the arrow. The rest scrolls, because many people set large text on their phone.
  */
 @Composable
 fun Page(
     title: String,
     onBack: () -> Unit,
     button: (@Composable () -> Unit)? = null,
+    action: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().background(Palette.Paper).safeDrawingPadding()) {
         Column(Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = Edge)) {
-            BackButton(onBack)
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                BackButton(onBack)
+                action()
+            }
             Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             Column(Modifier.padding(vertical = 20.dp), Arrangement.spacedBy(20.dp), content = content)
         }
