@@ -16,7 +16,7 @@ It finds the weakest vibration a person can feel, checks with the motion sensor 
 
 You need a phone with Android 8.0 or later that can control how strongly it vibrates. The app tells you if yours cannot.
 
-1. Install the APK. Android asks you to allow installs from the app you downloaded it with.
+1. Open https://samvedna-app.netlify.app on the phone, download the app and install it. Android asks you to allow installs from your browser.
 2. Lay the phone on a folded cloth on a table. Open **Check this phone** and tap **Measure**. This shows whether the motion sensor can see the motor.
 3. Go back, tap **Start a test** and choose a finger.
 4. Rest that fingertip on the circle. With the other hand, press the blue button each time you feel a buzz.
