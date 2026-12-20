@@ -25,7 +25,7 @@ import app.samvedna.core.Site
 
 private val Skin = Color(0xFFC98D67)
 private val Nail = Color(0xFFEBC4A9)
-private val Cloth = Color(0xFFB9C9EC)
+private val Cloth = Color(0xFFC3C8D1)
 
 /** The hand or foot of a site, seen from above, with the tested part in blue. */
 @Composable
@@ -79,12 +79,11 @@ fun FingerPicture(left: Boolean) {
             scale(size.width / 340, pivot = Offset.Zero) {
                 val seam = PathEffect.dashPathEffect(floatArrayOf(7f, 5f))
                 drawRoundRect(Cloth, Offset(9f, 9f), Size(322f, 182f), CornerRadius(12f), style = Stroke(1.5f, pathEffect = seam))
-                drawRoundRect(Palette.Ink, Offset(118f, 18f), Size(104f, 164f), CornerRadius(16f))
-                drawRoundRect(Color.White, Offset(123f, 23f), Size(94f, 154f), CornerRadius(12f))
+                drawRoundRect(Cloth, Offset(118f, 18f), Size(104f, 164f), CornerRadius(16f))
+                drawRoundRect(Palette.Ink, Offset(122f, 22f), Size(96f, 156f), CornerRadius(13f))
                 ripples(Offset(170f, 74f))
-                drawCircle(Palette.BlueMist, 22f, Offset(170f, 74f))
-                drawCircle(Palette.Blue, 22f, Offset(170f, 74f), style = Stroke(3f))
-                drawRoundRect(Palette.Blue, Offset(131f, 126f), Size(78f, 42f), CornerRadius(12f))
+                drawCircle(Color.White, 22f, Offset(170f, 74f), style = Stroke(2.5f))
+                drawRoundRect(Palette.BlueBright, Offset(131f, 126f), Size(78f, 42f), CornerRadius(12f))
                 finger(Offset(380f, 140f), Offset(176f, 77f))
                 finger(Offset(-40f, 207f), Offset(152f, 150f))
             }
@@ -97,8 +96,8 @@ fun FingerPicture(left: Boolean) {
 fun FootPicture() {
     Picture {
         scale(size.width / 340, pivot = Offset.Zero) {
-            drawRect(Cloth, Offset(0f, 182f), Size(340f, 18f))
-            drawRoundRect(Color.White, Offset(62f, 169f), Size(216f, 15f), CornerRadius(7f))
+            drawRect(Palette.Line, Offset(0f, 182f), Size(340f, 18f))
+            drawRoundRect(Cloth, Offset(62f, 169f), Size(216f, 15f), CornerRadius(7f))
             drawRoundRect(Palette.Ink, Offset(82f, 158f), Size(176f, 12f), CornerRadius(5f))
             for (i in 1..3) {
                 val color = Palette.Blue.copy(alpha = 1f - 0.27f * i)
@@ -130,12 +129,12 @@ fun FootPicture() {
 
 @Composable
 private fun Picture(draw: DrawScope.() -> Unit) {
-    val frame = Modifier.fillMaxWidth().aspectRatio(1.7f).clip(MaterialTheme.shapes.medium).background(Palette.BlueMist)
+    val frame = Modifier.fillMaxWidth().aspectRatio(1.7f).clip(MaterialTheme.shapes.large).background(Color.White)
     Canvas(frame, draw)
 }
 
 private fun DrawScope.ripples(center: Offset) {
-    for (i in 1..2) drawCircle(Palette.Blue.copy(alpha = 0.45f / i), 22f + 9 * i, center, style = Stroke(2.5f))
+    for (i in 1..2) drawCircle(Color.White.copy(alpha = 0.45f / i), 22f + 9 * i, center, style = Stroke(1.5f))
 }
 
 private fun DrawScope.finger(from: Offset, tip: Offset) {

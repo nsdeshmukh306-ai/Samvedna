@@ -169,7 +169,7 @@ fun SweepChart(points: List<Pair<Int, Double>>) {
     }
 }
 
-private val LabelStyle = TextStyle(Palette.InkSoft, 14.sp)
+private val LabelStyle = TextStyle(Palette.InkSoft, 15.sp, fontFamily = Anek)
 
 /** One entry of a legend: the mark, and its meaning in normal text colour. */
 @Composable

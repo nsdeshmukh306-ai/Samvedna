@@ -60,13 +60,12 @@ enum class OutcomeLook(
     @StringRes val action: Int,
     @DrawableRes val icon: Int,
     val ink: Color,
-    val mist: Color,
 ) {
-    STEADY(R.string.steady, R.string.steady_action, R.drawable.ic_steady, Palette.Teal, Palette.TealMist),
-    CHECK_FOOT(R.string.check, R.string.check_action_foot, R.drawable.ic_check, Palette.Coral, Palette.CoralMist),
-    CHECK_FINGER(R.string.check, R.string.check_action_finger, R.drawable.ic_check, Palette.Coral, Palette.CoralMist),
-    REPEAT(R.string.repeat, R.string.repeat_action, R.drawable.ic_repeat, Palette.Amber, Palette.AmberMist),
-    BASELINE(R.string.baseline, R.string.baseline_action, R.drawable.ic_start, Palette.BlueDeep, Palette.BlueMist),
+    STEADY(R.string.steady, R.string.steady_action, R.drawable.ic_steady, Palette.Teal),
+    CHECK_FOOT(R.string.check, R.string.check_action_foot, R.drawable.ic_check, Palette.Coral),
+    CHECK_FINGER(R.string.check, R.string.check_action_finger, R.drawable.ic_check, Palette.Coral),
+    REPEAT(R.string.repeat, R.string.repeat_action, R.drawable.ic_repeat, Palette.Amber),
+    BASELINE(R.string.baseline, R.string.baseline_action, R.drawable.ic_start, Palette.Ink),
 }
 
 fun outcomeLook(outcome: Outcome, site: Site): OutcomeLook = when (outcome) {

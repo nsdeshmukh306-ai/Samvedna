@@ -1,5 +1,7 @@
 package app.samvedna.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -9,9 +11,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import app.samvedna.R
 import app.samvedna.core.Response
 import app.samvedna.core.SignalCheck
@@ -62,18 +67,20 @@ fun PhoneCheckContent(
     onMeasure: () -> Unit,
 ) {
     val locale = LocalResources.current.locale()
-    Page(stringResource(R.string.check_phone), onBack) {
-        Text(stringResource(R.string.phone_intro), style = MaterialTheme.typography.bodyLarge)
+    val button = @Composable {
         BigButton(stringResource(if (busy) R.string.measuring else R.string.measure), enabled = !busy, onClick = onMeasure)
-
+    }
+    Page(stringResource(R.string.check_phone), onBack, button) {
+        Text(stringResource(R.string.phone_intro), style = MaterialTheme.typography.bodyLarge)
         val strongest = report?.pulses?.firstOrNull { it.first == Response.STRONGEST_LEVEL }?.second
         val seen = strongest != null && Response.measured(report.pulses) != null
         if (!canSetStrength) {
             Warning(stringResource(R.string.cannot_test))
         } else if (report != null) {
             if (seen) {
-                Panel(color = Palette.TealMist) {
-                    Text(stringResource(R.string.phone_ok), color = Palette.Teal, style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    OutcomeBadge(OutcomeLook.STEADY)
+                    Text(stringResource(R.string.phone_ok), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                 }
             } else {
                 Warning(stringResource(R.string.phone_unseen))

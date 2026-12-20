@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.SystemClock
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -14,12 +13,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -116,51 +115,54 @@ fun TestContent(
     onDecide: (Boolean) -> Unit,
     onStop: () -> Unit,
 ) {
-    Column(
-        Modifier.fillMaxSize().background(Palette.Paper).safeDrawingPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-        Arrangement.spacedBy(16.dp),
-        Alignment.CenterHorizontally,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            LinearProgressIndicator(
-                { progress },
-                Modifier.weight(1f).heightIn(min = 10.dp),
-                color = Palette.Blue,
-                trackColor = Palette.BlueMist,
-                drawStopIndicator = {},
-            )
-            TextButton(onStop, Modifier.padding(start = 12.dp).heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.stop), color = Palette.Coral, style = MaterialTheme.typography.labelLarge)
-            }
-        }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
-            Text(
-                stringResource(stageWords(stage, site, byVoice)),
-                Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-            )
-            when (stage) {
-                Stage.NO_ANSWER -> if (byVoice) {
-                    Decision(R.string.hint_hear, R.string.use_button, onDecide)
-                } else {
-                    Decision(R.string.hint_button, goOn = null, onDecide)
+    WhiteSystemSigns(bottomToo = true)
+    NightTheme {
+        Column(
+            Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().padding(start = Edge, end = Edge, bottom = 16.dp),
+            Arrangement.spacedBy(16.dp),
+            Alignment.CenterHorizontally,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                LinearProgressIndicator(
+                    { progress },
+                    Modifier.weight(1f).height(6.dp),
+                    color = Color.White,
+                    trackColor = Color.White.copy(alpha = 0.2f),
+                    drawStopIndicator = {},
+                )
+                TextButton(onStop, Modifier.padding(start = 12.dp).heightIn(min = 64.dp)) {
+                    Text(stringResource(R.string.stop), color = Color.White, style = MaterialTheme.typography.labelLarge)
                 }
-                Stage.CANNOT_MEASURE -> Decision(R.string.hint_measure, R.string.without_measuring, onDecide)
-                else -> if (site.isFoot) FootPicture()
             }
-        }
-        val deciding = stage == Stage.NO_ANSWER || stage == Stage.CANNOT_MEASURE
-        if (!site.isFoot && !deciding) {
-            FingerSpot(onFinger)
-            if (byVoice) VoiceReminder() else AnswerButton(onAnswer)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
+                Text(
+                    stringResource(stageWords(stage, site, byVoice)),
+                    Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                )
+                when (stage) {
+                    Stage.NO_ANSWER -> if (byVoice) {
+                        Decision(R.string.hint_hear, R.string.use_button, onDecide)
+                    } else {
+                        Decision(R.string.hint_button, goOn = null, onDecide)
+                    }
+                    Stage.CANNOT_MEASURE -> Decision(R.string.hint_measure, R.string.without_measuring, onDecide)
+                    else -> if (site.isFoot) FootPicture()
+                }
+            }
+            val deciding = stage == Stage.NO_ANSWER || stage == Stage.CANNOT_MEASURE
+            if (!site.isFoot && !deciding) {
+                FingerSpot(onFinger)
+                if (byVoice) VoiceReminder() else AnswerButton(onAnswer)
+            }
         }
     }
 }
 
 @Composable
 private fun Decision(hint: Int, goOn: Int?, onDecide: (Boolean) -> Unit) {
-    Note(stringResource(hint), Modifier.fillMaxWidth())
+    Text(stringResource(hint), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
     BigButton(stringResource(R.string.try_again)) { onDecide(true) }
     if (goOn != null) QuietButton(stringResource(goOn)) { onDecide(false) }
 }
@@ -176,10 +178,10 @@ private fun FingerSpot(onFinger: (Boolean) -> Unit) {
             .size(148.dp)
             .drawBehind {
                 for (i in 1..2) {
-                    drawCircle(Palette.Blue.copy(alpha = 0.3f / i), size.width / 2 + (12 * i).dp.toPx(), style = Stroke(2.dp.toPx()))
+                    drawCircle(Color.White.copy(alpha = 0.4f / i), size.width / 2 + (12 * i).dp.toPx(), style = Stroke(1.5.dp.toPx()))
                 }
-                drawCircle(if (touched) Color(0xFFB9C9EC) else Palette.BlueMist)
-                drawCircle(Palette.Blue, style = Stroke(4.dp.toPx()))
+                if (touched) drawCircle(Color.White.copy(alpha = 0.2f))
+                drawCircle(Color.White, style = Stroke(3.dp.toPx()))
             }
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -197,7 +199,6 @@ private fun FingerSpot(onFinger: (Boolean) -> Unit) {
     ) {
         Text(
             stringResource(R.string.finger_here),
-            color = Palette.BlueDeep,
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center,
         )
@@ -223,7 +224,7 @@ private fun AnswerButton(onAnswer: (Long) -> Unit) {
                 }
             },
         MaterialTheme.shapes.large,
-        color = if (pressed) Palette.BlueDeep else Palette.Blue,
+        color = if (pressed) Palette.BlueDeep else Palette.BlueBright,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(stringResource(R.string.felt_it), color = Color.White, style = MaterialTheme.typography.headlineSmall)
@@ -233,15 +234,12 @@ private fun AnswerButton(onAnswer: (Long) -> Unit) {
 
 @Composable
 private fun VoiceReminder() {
-    Surface(
+    Column(
         Modifier.fillMaxWidth().heightIn(min = 120.dp),
-        MaterialTheme.shapes.large,
-        color = Palette.BlueMist,
-        border = BorderStroke(1.dp, Palette.Blue),
+        Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        Alignment.CenterHorizontally,
     ) {
-        Column(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            Icon(painterResource(R.drawable.ic_mic), contentDescription = null, Modifier.size(36.dp), tint = Palette.BlueDeep)
-            Text(stringResource(R.string.answer_voice), color = Palette.BlueDeep, style = MaterialTheme.typography.headlineSmall)
-        }
+        Icon(painterResource(R.drawable.ic_mic), contentDescription = null, Modifier.size(40.dp))
+        Text(stringResource(R.string.answer_voice), style = MaterialTheme.typography.headlineSmall)
     }
 }

@@ -85,6 +85,8 @@
     <string name="hint_measure">फ़ोन को सख़्त सतह पर रखें और हिलें नहीं। देख लें कि फ़ोन की सेटिंग में कंपन (वाइब्रेशन) चालू है।</string>
 
     <!-- Result -->
+    <string name="done">हो गया</string>
+    <string name="details">पूरा विवरण</string>
     <string name="steady">स्थिर</string>
     <string name="steady_action">कोई साफ़ बदलाव नहीं। पैरों की नियमित जाँच जारी रखें।</string>
     <string name="repeat">दोहराएँ</string>
@@ -104,7 +106,7 @@
     <string name="reason_movement">फ़ोन बहुत बार हिला।</string>
     <string name="listen">सुनें</string>
     <string name="weakest_title">सबसे हल्का कंपन जो आपको महसूस होता है</string>
-    <string name="weakest_value">इस फ़ोन के सबसे तेज़ कंपन का %1$s</string>
+    <string name="weakest_of">इस फ़ोन के सबसे तेज़ कंपन के मुकाबले</string>
     <string name="weakest_range">संभवतः %1$s और %2$s के बीच</string>
     <string name="weakest_above">इस फ़ोन की क्षमता से ज़्यादा तेज़</string>
     <string name="weakest_below">आपको इस फ़ोन का सबसे हल्का कंपन भी महसूस हुआ</string>

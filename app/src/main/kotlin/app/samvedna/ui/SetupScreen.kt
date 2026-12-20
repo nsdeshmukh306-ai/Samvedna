@@ -11,6 +11,10 @@ import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -19,12 +23,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -37,10 +43,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -53,7 +63,7 @@ import app.samvedna.run.Setup
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Three short steps before a test: what to test, two safety questions, and how to sit and answer. */
+/** Short steps before a test, with one thing to do on each: the place, two safety questions, how to answer, how to sit. */
 @Composable
 fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, onBegin: (Setup) -> Unit) {
     val context = LocalContext.current
@@ -63,13 +73,17 @@ fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, o
     var site by remember { mutableStateOf(Site.RIGHT_FINGER) }
     var wound by remember { mutableStateOf<Boolean?>(null) }
     var symptoms by remember { mutableStateOf<Boolean?>(null) }
-    var byVoice by remember { mutableStateOf<Boolean?>(false) }
+    var byVoice by remember { mutableStateOf(false) }
     var microphoneDenied by remember { mutableStateOf(false) }
     var at80Hz by remember { mutableStateOf(false) }
 
+    fun answerBy(voice: Boolean) {
+        byVoice = voice
+        microphoneDenied = false
+        step = 3
+    }
     val askMicrophone = rememberLauncherForActivityResult(RequestPermission()) { allowed ->
-        if (allowed) byVoice = true
-        microphoneDenied = !allowed
+        if (allowed) answerBy(voice = true) else microphoneDenied = true
     }
     val goBack: () -> Unit = { if (step == 0) onBack() else step-- }
     BackHandler(onBack = goBack)
@@ -78,32 +92,19 @@ fun SetupScreen(people: List<String>, firstPerson: String, onBack: () -> Unit, o
         0 -> WhereStep(people, person, { person = it }, motor.canSetStrength, goBack) { chosen ->
             site = chosen
             wound = null
-            // Nobody can tap the screen under a foot, so there the person has to choose.
-            byVoice = if (chosen.isFoot) null else false
             step = 1
         }
         1 -> QuestionsStep(wound, symptoms, { wound = it }, { symptoms = it }, goBack) { step = 2 }
-        else -> ReadyStep(
-            person = person,
-            site = site,
-            byVoice = byVoice,
-            warnings = {
-                if (microphoneDenied) Warning(stringResource(R.string.voice_denied))
-                GuideWarnings()
-            },
-            onVoice = { chosen ->
-                val permission = Manifest.permission.RECORD_AUDIO
-                when {
-                    !chosen -> byVoice = false
-                    ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED -> byVoice = true
-                    else -> askMicrophone.launch(permission)
-                }
-            },
-            at80Hz = at80Hz.takeIf { motor.canPlay80Hz },
-            on80Hz = { at80Hz = it },
-            onBack = goBack,
-        ) {
-            onBegin(Setup(person, site, symptoms == true, byVoice == true, frequencyHz = if (at80Hz) 80 else 0))
+        2 -> AnswerStep(site.isFoot, microphoneDenied, goBack) { voice ->
+            val permission = Manifest.permission.RECORD_AUDIO
+            if (voice && ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED) {
+                askMicrophone.launch(permission)
+            } else {
+                answerBy(voice)
+            }
+        }
+        else -> ReadyStep(person, site, { GuideWarnings() }, at80Hz.takeIf { motor.canPlay80Hz }, { at80Hz = it }, goBack) {
+            onBegin(Setup(person, site, symptoms == true, byVoice, frequencyHz = if (at80Hz) 80 else 0))
         }
     }
 }
@@ -125,10 +126,8 @@ fun WhereStep(
             return@Page
         }
         for (row in listOf(listOf(Site.LEFT_FOOT, Site.RIGHT_FOOT), listOf(Site.LEFT_FINGER, Site.RIGHT_FINGER))) {
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp)) {
-                for (site in row) {
-                    Choice(stringResource(siteName(site)), false, Modifier.weight(1f), { SitePicture(site, 96.dp) }) { onSite(site) }
-                }
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+                for (site in row) SiteTile(site, Modifier.weight(1f).fillMaxHeight()) { onSite(site) }
             }
         }
         Title(stringResource(R.string.who_title))
@@ -164,6 +163,22 @@ fun WhereStep(
 }
 
 @Composable
+private fun SiteTile(site: Site, modifier: Modifier, onClick: () -> Unit) {
+    Column(
+        modifier
+            .clip(MaterialTheme.shapes.large)
+            .background(Color.White)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 20.dp),
+        Arrangement.spacedBy(14.dp),
+        Alignment.CenterHorizontally,
+    ) {
+        SitePicture(site, 100.dp)
+        Text(stringResource(siteName(site)), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
 fun QuestionsStep(
     wound: Boolean?,
     symptoms: Boolean?,
@@ -172,21 +187,60 @@ fun QuestionsStep(
     onBack: () -> Unit,
     onNext: () -> Unit,
 ) {
-    Page(stringResource(R.string.questions_title), onBack) {
+    Page(
+        stringResource(R.string.questions_title),
+        onBack,
+        button = { BigButton(stringResource(R.string.next), enabled = wound == false && symptoms != null, onClick = onNext) },
+    ) {
         Question(stringResource(R.string.ask_wound), wound, onWound)
         if (wound == true) Warning(stringResource(R.string.wound_stop))
         Question(stringResource(R.string.ask_symptoms), symptoms, onSymptoms)
-        BigButton(stringResource(R.string.next), enabled = wound == false && symptoms != null, onClick = onNext)
     }
 }
 
 @Composable
 private fun Question(text: String, answer: Boolean?, onAnswer: (Boolean) -> Unit) {
-    Panel {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.padding(bottom = 16.dp), Arrangement.spacedBy(16.dp)) {
+        Text(text, style = MaterialTheme.typography.titleLarge)
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
             Choice(stringResource(R.string.no), answer == false, Modifier.weight(1f)) { onAnswer(false) }
             Choice(stringResource(R.string.yes), answer == true, Modifier.weight(1f)) { onAnswer(true) }
+        }
+    }
+}
+
+/** Under a foot the screen cannot be touched, so there the voice comes first and a button of earphones second. */
+@Composable
+fun AnswerStep(isFoot: Boolean, microphoneDenied: Boolean, onBack: () -> Unit, onVoice: (Boolean) -> Unit) {
+    Page(stringResource(R.string.answer_title), onBack) {
+        if (microphoneDenied) Warning(stringResource(R.string.voice_denied))
+        for (voice in listOf(isFoot, !isFoot)) {
+            when {
+                voice -> Way(R.drawable.ic_mic, R.string.answer_voice, R.string.voice_note) { onVoice(true) }
+                isFoot -> Way(R.drawable.ic_headset, R.string.answer_remote) { onVoice(false) }
+                else -> Way(R.drawable.ic_touch, R.string.answer_tap) { onVoice(false) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Way(@DrawableRes icon: Int, @StringRes title: Int, @StringRes note: Int? = null, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .background(Color.White)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 112.dp)
+            .padding(20.dp),
+        Arrangement.spacedBy(20.dp),
+        Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, Modifier.size(40.dp), tint = Palette.Blue)
+        Column(Modifier.weight(1f), Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(title), style = MaterialTheme.typography.titleLarge)
+            if (note != null) Note(stringResource(note))
         }
     }
 }
@@ -195,9 +249,7 @@ private fun Question(text: String, answer: Boolean?, onAnswer: (Boolean) -> Unit
 fun ReadyStep(
     person: String,
     site: Site,
-    byVoice: Boolean?,
     warnings: @Composable () -> Unit,
-    onVoice: (Boolean) -> Unit,
     at80Hz: Boolean?,
     on80Hz: (Boolean) -> Unit,
     onBack: () -> Unit,
@@ -208,42 +260,30 @@ fun ReadyStep(
     } else {
         listOf(R.string.ready_finger_1, R.string.ready_finger_2, R.string.ready_finger_3)
     }.map { stringResource(it) }
-    Page(stringResource(R.string.ready_title), onBack) {
-        Note("${stringResource(siteName(site))} · ${personName(person, LocalResources.current)}")
-        Panel {
-            if (site.isFoot) FootPicture() else FingerPicture(left = site == Site.LEFT_FINGER)
-            steps.forEachIndexed { index, text ->
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Surface(Modifier.size(34.dp), CircleShape, Palette.BlueMist) {
-                        Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("${index + 1}", color = Palette.BlueDeep, style = MaterialTheme.typography.titleMedium)
-                        }
-                    }
-                    Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                }
+    Page(stringResource(R.string.ready_title), onBack, button = { BigButton(stringResource(R.string.begin), onClick = onBegin) }) {
+        Note("${stringResource(siteName(site))}, ${personName(person, LocalResources.current)}")
+        warnings()
+        if (site.isFoot) FootPicture() else FingerPicture(left = site == Site.LEFT_FINGER)
+        steps.forEachIndexed { index, text ->
+            Row {
+                Text(
+                    "${index + 1}",
+                    Modifier.alignByBaseline().widthIn(min = 36.dp),
+                    color = Palette.Blue,
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                Text(text, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.bodyLarge)
             }
-            ListenButton(steps.joinToString(" "))
         }
         if (site.isFoot) Warning(stringResource(R.string.never_stand))
-
-        Title(stringResource(R.string.answer_title))
-        val button = stringResource(if (site.isFoot) R.string.answer_remote else R.string.answer_tap)
-        val voice = stringResource(R.string.answer_voice)
-        // Under a foot the screen cannot be touched, so there the voice comes first.
-        for (isVoice in if (site.isFoot) listOf(true, false) else listOf(false, true)) {
-            Choice(if (isVoice) voice else button, byVoice == isVoice, Modifier.fillMaxWidth()) { onVoice(isVoice) }
-        }
-        if (byVoice == true) Note(stringResource(R.string.voice_note))
+        ListenButton(steps.joinToString(" "))
         if (at80Hz != null) {
             Title(stringResource(R.string.frequency_title))
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
-                val half = Modifier.weight(1f).fillMaxHeight()
-                Choice(stringResource(R.string.frequency_own), !at80Hz, half) { on80Hz(false) }
-                Choice(stringResource(R.string.frequency_80), at80Hz, half) { on80Hz(true) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Choice(stringResource(R.string.frequency_own), !at80Hz) { on80Hz(false) }
+                Choice(stringResource(R.string.frequency_80), at80Hz) { on80Hz(true) }
             }
         }
-        warnings()
-        BigButton(stringResource(R.string.begin), enabled = byVoice != null, onClick = onBegin)
     }
 }
 

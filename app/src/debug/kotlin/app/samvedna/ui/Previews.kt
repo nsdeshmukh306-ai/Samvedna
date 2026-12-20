@@ -13,7 +13,7 @@ import app.samvedna.run.Stage
 // Made-up results, to look at the screens without a phone. They are not in the released app.
 
 private const val PHONE = "spec:width=400dp,height=880dp,dpi=400"
-private const val LONG = "spec:width=400dp,height=2300dp,dpi=400"
+private const val LONG = "spec:width=400dp,height=1250dp,dpi=400"
 private const val SMALL = "spec:width=340dp,height=640dp,dpi=320"
 
 private const val DAY = 86_400_000L
@@ -57,13 +57,21 @@ fun Questions() = SamvednaTheme { QuestionsStep(false, null, {}, {}, {}) {} }
 @Composable
 fun QuestionsWound() = SamvednaTheme { QuestionsStep(true, null, {}, {}, {}) {} }
 
+@Preview(device = PHONE)
+@Composable
+fun AnswerFinger() = SamvednaTheme { AnswerStep(isFoot = false, microphoneDenied = false, {}) {} }
+
+@Preview(device = PHONE)
+@Composable
+fun AnswerFoot() = SamvednaTheme { AnswerStep(isFoot = true, microphoneDenied = true, {}) {} }
+
+@Preview(device = PHONE)
+@Composable
+fun ReadyFinger() = SamvednaTheme { ReadyStep(ME, Site.RIGHT_FINGER, {}, null, {}, {}) {} }
+
 @Preview(device = "spec:width=400dp,height=1200dp,dpi=400")
 @Composable
-fun ReadyFinger() = SamvednaTheme { ReadyStep(ME, Site.RIGHT_FINGER, false, {}, {}, null, {}, {}) {} }
-
-@Preview(device = "spec:width=400dp,height=1300dp,dpi=400")
-@Composable
-fun ReadyFoot() = SamvednaTheme { ReadyStep("P1", Site.LEFT_FOOT, true, {}, {}, false, {}, {}) {} }
+fun ReadyFoot() = SamvednaTheme { ReadyStep("P1", Site.LEFT_FOOT, {}, false, {}, {}) {} }
 
 @Preview(device = PHONE)
 @Composable
@@ -102,6 +110,10 @@ fun ResultSteady() = SamvednaTheme { ResultScreen(steady.last(), rounds, steady.
 @Composable
 fun ResultCheck() = SamvednaTheme { ResultScreen(rising.last(), emptyList(), rising.dropLast(1), {}) {} }
 
+@Preview(device = "spec:width=400dp,height=1500dp,dpi=400")
+@Composable
+fun ResultDetails() = SamvednaTheme { Details(steady.last(), rounds) }
+
 @Preview(device = LONG)
 @Composable
 fun ResultAbove() = SamvednaTheme { ResultScreen(above, emptyList(), emptyList(), {}) {} }
@@ -135,6 +147,10 @@ fun About() = SamvednaTheme { AboutScreen {} }
 @Composable
 fun HindiHome() = HomeLater()
 
+@Preview(device = PHONE, locale = "hi")
+@Composable
+fun HindiAnswerFoot() = AnswerFoot()
+
 @Preview(device = "spec:width=400dp,height=1300dp,dpi=400", locale = "hi")
 @Composable
 fun HindiReadyFoot() = ReadyFoot()
@@ -158,6 +174,10 @@ fun HindiHistory() = History()
 @Preview(device = "spec:width=400dp,height=1100dp,dpi=400", locale = "mr")
 @Composable
 fun MarathiHome() = HomeLater()
+
+@Preview(device = PHONE, locale = "mr")
+@Composable
+fun MarathiAnswerFoot() = AnswerFoot()
 
 @Preview(device = "spec:width=400dp,height=1300dp,dpi=400", locale = "mr")
 @Composable

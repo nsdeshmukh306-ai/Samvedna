@@ -85,6 +85,8 @@
     <string name="hint_measure">फोन टणक पृष्ठभागावर ठेवा आणि हलू नका. फोनच्या सेटिंगमध्ये कंपन (व्हायब्रेशन) चालू आहे का, ते पाहा.</string>
 
     <!-- Result -->
+    <string name="done">पूर्ण झाले</string>
+    <string name="details">सविस्तर माहिती</string>
     <string name="steady">स्थिर</string>
     <string name="steady_action">स्पष्ट बदल नाही. पायांची नियमित तपासणी चालू ठेवा.</string>
     <string name="repeat">पुन्हा करा</string>
@@ -104,7 +106,7 @@
     <string name="reason_movement">फोन खूप वेळा हलला.</string>
     <string name="listen">ऐका</string>
     <string name="weakest_title">तुम्हाला जाणवणारे सर्वात हलके कंपन</string>
-    <string name="weakest_value">या फोनच्या सर्वात जोरदार कंपनाच्या %1$s</string>
+    <string name="weakest_of">या फोनच्या सर्वात जोरदार कंपनाच्या तुलनेत</string>
     <string name="weakest_range">बहुधा %1$s ते %2$s दरम्यान</string>
     <string name="weakest_above">या फोनच्या क्षमतेपेक्षा जास्त जोरदार</string>
     <string name="weakest_below">तुम्हाला या फोनचे सर्वात हलके कंपनही जाणवले</string>

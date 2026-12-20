@@ -3,6 +3,9 @@ package app.samvedna.ui
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -10,8 +13,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import app.samvedna.R
 import app.samvedna.core.HistoryStore
@@ -108,7 +113,7 @@ fun AboutScreen(onBack: () -> Unit) {
             R.string.about_not to R.string.about_not_text,
             R.string.about_data to R.string.about_data_text,
         )) {
-            Panel {
+            Column(Modifier.padding(bottom = 12.dp), Arrangement.spacedBy(6.dp)) {
                 Title(stringResource(title))
                 Text(stringResource(text), style = MaterialTheme.typography.bodyLarge)
             }

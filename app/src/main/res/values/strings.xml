@@ -88,6 +88,8 @@
     <string name="hint_measure">Use a firm surface and keep still. Check that vibration is switched on in the phone\'s settings.</string>
 
     <!-- Result -->
+    <string name="done">Done</string>
+    <string name="details">Details</string>
     <string name="steady">Steady</string>
     <string name="steady_action">No clear change. Continue your regular foot checks.</string>
     <string name="repeat">Repeat</string>
@@ -107,7 +109,7 @@
     <string name="reason_movement">The phone moved too often.</string>
     <string name="listen">Listen</string>
     <string name="weakest_title">Weakest buzz you can feel</string>
-    <string name="weakest_value">%1$s of this phone\'s strongest buzz</string>
+    <string name="weakest_of">of this phone\'s strongest buzz</string>
     <string name="weakest_range">Likely between %1$s and %2$s</string>
     <string name="weakest_above">Stronger than this phone can make</string>
     <string name="weakest_below">You felt even the weakest buzz this phone can make</string>

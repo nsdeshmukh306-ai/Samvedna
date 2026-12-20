@@ -1,11 +1,14 @@
 package app.samvedna.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -65,8 +68,13 @@ fun HistoryScreen(
                 TrendChart(comparable, usualDb(startingPoint(last, shown.dropLast(1))))
             }
         }
-        for (result in shown.asReversed()) {
-            ResultRow(result, earlier = results.subList(0, results.indexOf(result))) { onResult(result) }
+        Surface(shape = MaterialTheme.shapes.large) {
+            Column {
+                shown.asReversed().forEachIndexed { index, result ->
+                    if (index > 0) HorizontalDivider(color = Palette.Line)
+                    ResultRow(result, earlier = results.subList(0, results.indexOf(result))) { onResult(result) }
+                }
+            }
         }
         QuietButton(stringResource(R.string.share), onClick = onShare)
         TextButton({ deleting = true }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
